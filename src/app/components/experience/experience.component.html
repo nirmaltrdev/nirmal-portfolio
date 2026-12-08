@@ -1,70 +1,78 @@
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">Experience</h2>
-    </div>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">Experience</h2>
+    <span class="block-count">{{ experiences.length }} roles</span>
+  </div>
 
-    <!-- The headline result, drawn to scale -->
-    <div class="speedup">
-      <div class="speedup-text">
-        <h3 class="speedup-title">{{ featured.title }}</h3>
-        <p>{{ featured.description }}</p>
-      </div>
-      <figure class="speedup-chart" aria-label="Search time before and after: over 60 seconds, then under 2 seconds">
-        <div class="bar-row">
-          <span class="bar-label">Before</span>
-          <span class="bar-track"><span class="bar bar--before"></span></span>
-          <span class="bar-value">over 60 s</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">After</span>
-          <span class="bar-track"><span class="bar bar--after"></span></span>
-          <span class="bar-value">under 2 s</span>
-        </div>
-        <figcaption class="label">Core CRM search time, drawn to scale</figcaption>
-      </figure>
-    </div>
-
-    <ul class="results">
-      @for (ach of otherAchievements; track ach.title) {
-        <li class="result">
-          <h3 class="result-title">{{ ach.title }}</h3>
-          <p>{{ ach.description }}</p>
-        </li>
-      }
-    </ul>
-
-    <ol class="jobs">
-      @for (job of experiences; track job.company; let i = $index) {
-        <li class="job">
-          <p class="job-period">{{ job.duration }}</p>
-          <div class="job-body">
-            <h3 class="job-role">{{ job.role }}</h3>
-            <p class="job-company">{{ job.company }}</p>
-
-            <ul class="job-points" [id]="'job-points-' + i">
-              @for (point of visiblePoints(job, i); track point) {
-                <li>{{ point }}</li>
-              }
-            </ul>
-
-            @if (job.description.length > previewCount) {
-              <button type="button" class="more-btn" (click)="toggle(i)"
-                      [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'job-points-' + i">
-                {{ isOpen(i) ? 'Show fewer' : 'Show all ' + job.description.length + ' points' }}
-              </button>
-            }
-
-            @if (job.tech.length) {
-              <div class="chip-list job-tech" aria-label="Technologies">
-                @for (tech of job.tech; track tech) {
-                  <span class="chip">{{ tech }}</span>
-                }
-              </div>
-            }
+  <div class="jobs">
+    @for (job of experiences; track job.company; let i = $index; let first = $first) {
+      <article class="job" [class.job--current]="first">
+        <div class="job-top">
+          <span class="job-avatar" aria-hidden="true">{{ job.company.charAt(0) }}</span>
+          <div>
+            <p class="job-company">{{ job.company.split(',')[0] }}</p>
+            <p class="job-place">{{ job.company.split(',').slice(1).join(',').trim() }}</p>
           </div>
-        </li>
-      }
-    </ol>
+          @if (job.description.length > previewCount) {
+            <button type="button" class="round-btn corner-btn" (click)="toggle(i)"
+                    [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'job-points-' + i"
+                    [attr.aria-label]="isOpen(i) ? 'Show fewer points' : 'Show all ' + job.description.length + ' points'">
+              <i class="fa-solid" [class.fa-plus]="!isOpen(i)" [class.fa-minus]="isOpen(i)" aria-hidden="true"></i>
+            </button>
+          }
+        </div>
+
+        <h3 class="job-role">{{ job.role }}</h3>
+        <p class="job-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ job.duration }}</p>
+
+        <ul class="job-points" [id]="'job-points-' + i">
+          @for (point of visiblePoints(job, i); track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+
+        <div class="job-foot">
+          <span class="status" [class.status--done]="!first">{{ first ? 'Current role' : 'Completed' }}</span>
+          @if (job.description.length > previewCount) {
+            <button type="button" class="link-btn" (click)="toggle(i)" [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'job-points-' + i">
+              {{ isOpen(i) ? 'Show fewer' : 'Show all ' + job.description.length + ' points' }}
+            </button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="block-head results-head">
+    <h3 class="block-title">Results</h3>
+  </div>
+
+  <div class="results">
+    <!-- The headline result, drawn to scale -->
+    <article class="result-feature panel-dark">
+      <span class="tile-tag"><i [class]="featured.icon" aria-hidden="true"></i> {{ featured.title }}</span>
+      <p class="feature-text">{{ featured.description }}</p>
+      <figure class="chart" aria-label="Search time before and after: over 60 seconds, then under 2 seconds">
+        <div class="bar-row">
+          <span>Before</span>
+          <span class="bar-track"><span class="bar bar--before"></span></span>
+          <strong>60 s+</strong>
+        </div>
+        <div class="bar-row">
+          <span>After</span>
+          <span class="bar-track"><span class="bar bar--after"></span></span>
+          <strong>&lt; 2 s</strong>
+        </div>
+        <figcaption>Core CRM search time, drawn to scale</figcaption>
+      </figure>
+    </article>
+
+    @for (ach of otherAchievements; track ach.title) {
+      <article class="result card">
+        <span class="result-icon" aria-hidden="true"><i [class]="ach.icon"></i></span>
+        <h4 class="result-title">{{ ach.title }}</h4>
+        <p class="result-text">{{ ach.description }}</p>
+      </article>
+    }
   </div>
 </section>

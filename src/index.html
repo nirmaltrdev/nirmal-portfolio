@@ -9,7 +9,7 @@
   <!-- Theme: apply the saved choice (or the OS preference on a first visit) before anything paints,
        so there is no flash of the wrong theme. The Angular app keeps it in sync afterwards. -->
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0f1b30">
+  <meta name="theme-color" content="#0e0e0e">
   <script>
     (function () {
       var light = false;
@@ -20,9 +20,9 @@
       var root = document.documentElement;
       root.classList.toggle('light-theme', light);
       root.classList.toggle('dark-theme', !light);
-      root.style.backgroundColor = light ? '#e6eaee' : '#0f1b30';
+      root.style.backgroundColor = light ? '#ededeb' : '#0e0e0e';
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', light ? '#e6eaee' : '#0f1b30');
+      if (meta) meta.setAttribute('content', light ? '#ededeb' : '#0e0e0e');
     })();
   </script>
 
@@ -39,10 +39,10 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
-  <!-- Google Fonts: Archivo (variable width and weight), the only site font -->
+  <!-- Google Fonts: Urbanist, the only site font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- FontAwesome: preloaded for fast icon rendering (navbar icons are critical) -->
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" crossorigin="anonymous">

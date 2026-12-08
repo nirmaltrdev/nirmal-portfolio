@@ -1,34 +1,62 @@
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <p class="hero-role">PHP application developer and full stack software engineer, Thiruvananthapuram</p>
+  <!-- The container yard: a crane lowers the intro, crates below jump to each section -->
+  <div class="yard">
+    <div class="beam" aria-hidden="true"><span class="trolley"></span></div>
 
-      <h1 class="hero-name">Nirmal <span class="nowrap">T R</span></h1>
-      <div class="bay-line" aria-hidden="true"></div>
+    <div class="rig">
+      <div class="lift" aria-hidden="true">
+        <span class="cable"></span>
+        <span class="hook"></span>
+        <svg class="slings" viewBox="0 0 400 44" preserveAspectRatio="none">
+          <path d="M200 0 L8 44 M200 0 L392 44" />
+        </svg>
+      </div>
 
-      <p class="hero-lead">
-        I build, deploy and support the CRM that automobile service centers in Abu Dhabi and Dubai use every day,
-        with PHP, CodeIgniter 4 and MySQL on Linux servers in AWS EC2.
-      </p>
+      <div class="box">
+        <div class="box-top">
+          <img class="box-photo" src="assets/profile.jpg" alt="Portrait of Nirmal T R" width="600" height="600" fetchpriority="high">
+          <span class="box-plate">Software Engineer, LogicInfeel</span>
+        </div>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects" (click)="scrollTo('projects', $event)">View projects</a>
-        <a class="btn btn-outline" href="assets/Nirmal_TR.pdf" download="Nirmal_TR.pdf">
-          <i class="fas fa-download" aria-hidden="true"></i> Download resume (PDF)
-        </a>
+        <h1 class="box-title">
+          Hi, I'm Nirmal T R, a PHP application developer at LogicInfeel.
+          <span class="box-prev">Previously at Bitbridge Technologies.</span>
+        </h1>
+
+        <p class="box-lead">
+          I build, deploy and support the CRM that automobile service centers in Abu Dhabi and Dubai use every day:
+          PHP, CodeIgniter 4 and MySQL behind an Angular 15 frontend, running on Linux servers in AWS EC2.
+        </p>
+
+        <div class="box-actions">
+          <a class="btn btn-orange" href="mailto:nirmaltrejilal@gmail.com">
+            <i class="fas fa-envelope" aria-hidden="true"></i> Email me
+          </a>
+          <a class="btn box-btn" href="assets/Nirmal_TR.pdf" download="Nirmal_TR.pdf">
+            <i class="fas fa-download" aria-hidden="true"></i> Resume (PDF)
+          </a>
+          <span class="box-where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Thiruvananthapuram, India</span>
+        </div>
       </div>
     </div>
 
-    <figure class="hero-photo">
-      <img src="assets/profile.jpg" alt="Portrait of Nirmal T R" width="600" height="600" fetchpriority="high">
-    </figure>
+    <div class="ground">
+      <nav class="crates" aria-label="Jump to a section">
+        @for (c of crates; track c.id) {
+          <a [class]="'crate crate--' + c.tone" [href]="'#' + c.id" (click)="go(c.id, $event)">
+            <i [class]="c.icon" aria-hidden="true"></i>
+            <span>{{ c.label }}</span>
+          </a>
+        }
+      </nav>
+      <p class="word" aria-hidden="true">Full&nbsp;stack</p>
+    </div>
   </div>
 
-  <div class="container">
-    <dl class="hero-facts">
-      <div><dt class="label">Now</dt><dd>Software Engineer at LogicInfeel, since February 2023</dd></div>
-      <div><dt class="label">Main stack</dt><dd>PHP, CodeIgniter 4, MySQL, Angular 15, AWS</dd></div>
-      <div><dt class="label">Experience</dt><dd>4+ years building production web applications</dd></div>
-    </dl>
-  </div>
+  <ul class="stats" aria-label="Key numbers">
+    <li><strong>4+</strong><span>years building production software</span></li>
+    <li><strong>5</strong><span>platforms integrated into one CRM</span></li>
+    <li><strong>2</strong><span>production environments, one shared core</span></li>
+    <li><strong>2–4</strong><span>developers mentored</span></li>
+  </ul>
 </section>

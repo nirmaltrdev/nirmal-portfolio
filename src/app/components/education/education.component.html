@@ -1,55 +1,61 @@
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">Education and credentials</h2>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">Education and credentials</h2>
+  </div>
+
+  <div class="edu-grid">
+    <div class="panel-dark edu-main">
+      <span class="tile-tag"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Degree</span>
+      @for (edu of education; track edu.degree) {
+        <p class="degree">{{ edu.degree }}</p>
+        <p class="degree-meta">{{ edu.institution }}, {{ edu.year }}</p>
+      }
+
+      <a class="doc-tile" href="assets/Nirmal_TR.pdf" download="Nirmal_TR.pdf">
+        <span class="doc-icon" aria-hidden="true"><i class="fa-regular fa-file-pdf"></i></span>
+        <span>
+          <span class="doc-name">Nirmal_TR.pdf</span>
+          <span class="doc-meta">Full resume, download</span>
+        </span>
+      </a>
     </div>
 
-    <div class="edu-grid">
-      <div class="edu-col">
-        <h3 class="sub-title">Degree</h3>
-        @for (edu of education; track edu.degree) {
-          <div class="entry">
-            <p class="entry-title">{{ edu.degree }}</p>
-            <p class="entry-meta">{{ edu.institution }}, {{ edu.year }}</p>
-          </div>
+    <div class="card edu-card">
+      <h3 class="edu-title">Certifications</h3>
+      <ul class="entries">
+        @for (cert of certifications; track cert.name) {
+          <li class="entry">
+            <p class="entry-title">{{ cert.name }}</p>
+            <p class="entry-meta">{{ cert.issuer }}</p>
+          </li>
         }
+      </ul>
+    </div>
 
-        <h3 class="sub-title sub-title--spaced">Memberships</h3>
+    <div class="card edu-card">
+      <h3 class="edu-title">Publication</h3>
+      @for (pub of publications; track pub.title) {
+        <div class="entry">
+          <p class="entry-title">{{ pub.title }}</p>
+          <p class="entry-meta">{{ pub.authors }}</p>
+          <p class="entry-meta">{{ pub.date }}, DOI {{ pub.doi }}</p>
+          @if (pub.url) {
+            <a class="entry-link" [href]="pub.url" target="_blank" rel="noopener noreferrer">
+              Read the paper on IJERT<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          }
+        </div>
+      }
+
+      <h3 class="edu-title edu-title--spaced">Memberships</h3>
+      <ul class="entries">
         @for (m of memberships; track m.name) {
-          <div class="entry">
+          <li class="entry">
             <p class="entry-title">{{ m.name }}</p>
             <p class="entry-meta">{{ m.role }}</p>
-          </div>
+          </li>
         }
-      </div>
-
-      <div class="edu-col">
-        <h3 class="sub-title">Certifications</h3>
-        <ul>
-          @for (cert of certifications; track cert.name) {
-            <li class="entry">
-              <p class="entry-title">{{ cert.name }}</p>
-              <p class="entry-meta">{{ cert.issuer }}</p>
-            </li>
-          }
-        </ul>
-      </div>
-
-      <div class="edu-col">
-        <h3 class="sub-title">Publication</h3>
-        @for (pub of publications; track pub.title) {
-          <div class="entry">
-            <p class="entry-title">{{ pub.title }}</p>
-            <p class="entry-meta">{{ pub.authors }}</p>
-            <p class="entry-meta">{{ pub.date }}, DOI {{ pub.doi }}</p>
-            @if (pub.url) {
-              <a class="entry-link" [href]="pub.url" target="_blank" rel="noopener noreferrer">
-                Read the paper on IJERT<span class="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            }
-          </div>
-        }
-      </div>
+      </ul>
     </div>
   </div>
 </section>

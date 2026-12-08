@@ -1,7 +1,7 @@
-<section class="section">
-  <div class="container">
+<section class="block">
+  <div>
     <div class="contact">
-      <div class="contact-info">
+      <div class="contact-info panel-dark">
         <h2 class="contact-title">Contact</h2>
         <p class="contact-intro">For a role or a project, email me, call, or use the form.</p>
 
@@ -29,7 +29,7 @@
         </ul>
       </div>
 
-      <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+      <form class="contact-form card" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
         <div class="field">
           <label for="cf-name">Name</label>
           <input id="cf-name" type="text" formControlName="name" autocomplete="name" required
@@ -54,7 +54,7 @@
             <p class="field-error" id="cf-message-err">Write a short message.</p>
           }
         </div>
-        <button type="submit" class="btn btn-mark" [disabled]="isSubmitting" [attr.aria-busy]="isSubmitting">
+        <button type="submit" class="btn btn-orange" [disabled]="isSubmitting" [attr.aria-busy]="isSubmitting">
           {{ isSubmitting ? 'Sending…' : 'Send message' }}
         </button>
       </form>

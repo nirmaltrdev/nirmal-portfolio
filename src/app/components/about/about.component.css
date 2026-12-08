@@ -2,96 +2,216 @@
   display: block;
 }
 
-.about-grid {
+.bento {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(40px, 6vw, 88px);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
 }
 
-.about-text {
-  display: grid;
+.tile {
+  display: flex;
+  flex-direction: column;
   gap: 18px;
-  max-width: 62ch;
+  padding: 22px;
+  min-width: 0;
 }
 
-.about-text .section-title {
-  margin-bottom: 18px;
+.tile > .tile-tag {
+  align-self: flex-start;
 }
 
-.about-lead {
-  font-size: var(--step-2);
-  font-weight: 550;
-  line-height: 1.35;
+.tile-work {
+  grid-column: span 2;
 }
 
-.about-text p:not(.about-lead) {
-  color: var(--ink-soft);
+.tile-stack {
+  grid-column: span 2;
 }
 
-/* Architecture: layers stacked like floors, joined by a vertical service line */
-.stack {
-  padding: 28px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-}
+/* ---------- Path (vertical timeline) ---------- */
 
-.stack-caption {
-  font-size: var(--step-0);
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.stack-layers {
+.path {
   position: relative;
   display: grid;
-  gap: 12px;
-  list-style: none;
+  gap: 18px;
+  padding-left: 22px;
 }
 
-.stack-layers::before {
+.path::before {
   content: '';
   position: absolute;
-  left: 7px;
-  top: 12px;
-  bottom: 12px;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
   width: 2px;
   background: var(--line-strong);
 }
 
-.stack-layer {
+.path li {
   position: relative;
-  display: grid;
-  gap: 2px;
-  padding: 12px 16px 12px 36px;
 }
 
-.stack-layer::before {
+.path li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 17px;
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  background: var(--mark);
-  border: 2px solid var(--ink);
+  left: -22px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
-.stack-name {
-  font-weight: 700;
-  font-variation-settings: 'wdth' 110;
+.path li.path-now::before {
+  background: var(--orange);
+  box-shadow: none;
 }
 
-.stack-desc {
-  font-size: var(--step--1);
+.path-title {
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.path-meta {
   color: var(--ink-soft);
-  line-height: 1.45;
+  font-size: 0.9rem;
 }
 
-@media (max-width: 900px) {
-  .about-grid {
+/* ---------- How I work ---------- */
+
+.work-body {
+  flex: 1;
+}
+
+.work-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.work-num {
+  color: var(--ink-soft);
+}
+
+.work-text {
+  margin-top: 10px;
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--card-soft);
+}
+
+.step-btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.step-btn:hover {
+  color: var(--ink);
+}
+
+.step-btn[aria-pressed='true'] {
+  background: var(--dark);
+  color: var(--dark-ink);
+}
+
+/* ---------- CRM layers ---------- */
+
+.layers {
+  display: grid;
+  gap: 8px;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) minmax(0, 3fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--r-inner);
+  background: var(--card-soft);
+}
+
+.layer:first-child {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+.layer:first-child .layer-desc {
+  color: var(--on-orange);
+}
+
+.layer-name {
+  font-weight: 750;
+}
+
+.layer-desc {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* ---------- Where ---------- */
+
+.route {
+  width: 100%;
+  height: auto;
+  color: var(--dark-ink);
+}
+
+.map-labels {
+  display: grid;
+  gap: 10px;
+}
+
+.map-labels p {
+  display: grid;
+}
+
+.map-labels span {
+  color: var(--dark-soft);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile-work,
+  .tile-stack {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
     grid-template-columns: 1fr;
+  }
+
+  .tile-work,
+  .tile-stack {
+    grid-column: auto;
+  }
+
+  .stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--r-inner);
+  }
+
+  .layer {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }

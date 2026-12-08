@@ -1,49 +1,81 @@
 <a class="skip-link" href="#about" (click)="scrollTo('about', $event)">Skip to content</a>
 
-<header class="site-nav" [class.is-scrolled]="scrolled">
-  <div class="container nav-inner">
-    <a class="nav-brand" href="#hero" (click)="scrollTo('hero', $event)">Nirmal T R</a>
-
-    <nav class="nav-links" aria-label="Sections">
+<div class="shell">
+  <!-- Side rail (desktop): one round button per section -->
+  <nav class="rail" aria-label="Sections">
+    <a class="rail-logo" href="#hero" (click)="scrollTo('hero', $event)" aria-label="Nirmal T R, back to top">N</a>
+    <ul class="rail-list">
       @for (link of links; track link.id) {
-        <a class="nav-link" [class.active]="activeSection === link.id" [attr.aria-current]="activeSection === link.id ? 'true' : null"
-           [href]="'#' + link.id" (click)="scrollTo(link.id, $event)">{{ link.label }}</a>
+        <li>
+          <a class="rail-btn" [class.active]="activeSection === link.id" [href]="'#' + link.id"
+             [attr.aria-current]="activeSection === link.id ? 'true' : null"
+             (click)="scrollTo(link.id, $event)">
+            <i [class]="link.icon" aria-hidden="true"></i>
+            <span class="rail-tip">{{ link.label }}</span>
+          </a>
+        </li>
       }
-    </nav>
-
-    <div class="nav-actions">
-      <button class="icon-btn" (click)="toggleTheme()" type="button"
-              [attr.aria-label]="isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'">
-        <i class="fa-solid" [class.fa-moon]="isLightTheme" [class.fa-sun]="!isLightTheme" aria-hidden="true"></i>
-      </button>
-      <a class="btn btn-primary nav-cta" href="mailto:nirmaltrejilal@gmail.com">Email me</a>
-      <button class="icon-btn menu-btn" (click)="toggleMobileMenu()" type="button"
-              [attr.aria-label]="isMobileMenuOpen ? 'Close menu' : 'Open menu'"
-              [attr.aria-expanded]="isMobileMenuOpen" aria-controls="mobile-menu">
-        <i class="fas" [class.fa-bars]="!isMobileMenuOpen" [class.fa-xmark]="isMobileMenuOpen" aria-hidden="true"></i>
-      </button>
-    </div>
-  </div>
-
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Sections" [class.open]="isMobileMenuOpen"
-       [attr.inert]="isMobileMenuOpen ? null : ''">
-    @for (link of links; track link.id) {
-      <a class="mobile-link" [class.active]="activeSection === link.id" [href]="'#' + link.id" (click)="scrollTo(link.id, $event)">{{ link.label }}</a>
-    }
-    <a class="btn btn-primary" href="mailto:nirmaltrejilal@gmail.com">Email me</a>
+    </ul>
   </nav>
-</header>
 
-<main>
-  <app-hero id="hero"></app-hero>
-  <app-about id="about"></app-about>
-  <app-services id="services"></app-services>
-  <app-projects id="projects"></app-projects>
-  <app-experience id="experience"></app-experience>
-  <app-skills id="skills"></app-skills>
-  <app-education id="education"></app-education>
-  <app-contact id="contact"></app-contact>
-</main>
+  <div class="workspace">
+    <!-- Top bar: the career timeline as a black pill -->
+    <header class="topbar">
+      <div class="timeline-pill">
+        <span class="tl-label">Career</span>
+        <span class="tl-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ today }}</span>
 
-<app-footer></app-footer>
+        <ol class="tl-track" aria-label="Career timeline">
+          @for (seg of segments; track seg.label) {
+            <li class="tl-seg" [class.tl-seg--now]="seg.current"
+                [style.left.%]="seg.left" [style.width.%]="seg.width">
+              <span class="tl-seg-text">{{ seg.label }}</span>
+              <span class="visually-hidden">, {{ seg.range }}</span>
+            </li>
+          }
+          <li class="tl-mark" [style.left.%]="degreeAt">
+            <span class="tl-mark-text">B.Tech</span>
+            <span class="visually-hidden">, 2021</span>
+          </li>
+        </ol>
+
+        <span class="tl-now-mobile">Software Engineer at LogicInfeel</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="round-btn" type="button" (click)="toggleTheme()"
+                [attr.aria-label]="isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'">
+          <i class="fa-solid" [class.fa-moon]="isLightTheme" [class.fa-sun]="!isLightTheme" aria-hidden="true"></i>
+        </button>
+        <img class="topbar-avatar" src="assets/profile.jpg" alt="" width="44" height="44">
+        <button class="round-btn round-btn--dark menu-btn" type="button" (click)="toggleMobileMenu()"
+                [attr.aria-label]="isMobileMenuOpen ? 'Close menu' : 'Open menu'"
+                [attr.aria-expanded]="isMobileMenuOpen" aria-controls="mobile-menu">
+          <i class="fas" [class.fa-bars]="!isMobileMenuOpen" [class.fa-xmark]="isMobileMenuOpen" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Sections" [class.open]="isMobileMenuOpen"
+           [attr.inert]="isMobileMenuOpen ? null : ''">
+        @for (link of links; track link.id) {
+          <a class="pill" [attr.aria-pressed]="activeSection === link.id" [href]="'#' + link.id" (click)="scrollTo(link.id, $event)">{{ link.label }}</a>
+        }
+      </nav>
+    </header>
+
+    <main>
+      <app-hero id="hero"></app-hero>
+      <app-about id="about"></app-about>
+      <app-projects id="projects"></app-projects>
+      <app-experience id="experience"></app-experience>
+      <app-skills id="skills"></app-skills>
+      <app-services id="services"></app-services>
+      <app-education id="education"></app-education>
+      <app-contact id="contact"></app-contact>
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+</div>
+
 <app-chatbot></app-chatbot>

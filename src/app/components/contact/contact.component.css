@@ -5,70 +5,69 @@
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(32px, 5vw, 72px);
-  padding: clamp(28px, 5vw, 64px);
-  background: var(--band);
-  color: var(--band-ink);
-  border-radius: var(--radius-panel);
+  gap: var(--gap);
+}
+
+.contact-info {
+  padding: clamp(24px, 4vw, 40px);
 }
 
 .contact-title {
-  color: var(--band-ink);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-variation-settings: 'wdth' 125;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 900;
   line-height: 0.95;
-}
-
-.contact-title::after {
-  content: '';
-  display: block;
-  width: 72px;
-  height: 10px;
-  margin-top: 20px;
-  background: var(--mark);
+  letter-spacing: -0.03em;
 }
 
 .contact-intro {
-  margin-top: 20px;
-  font-size: var(--step-1);
-  color: var(--band-soft);
+  margin-top: 16px;
+  font-size: 1.1rem;
+  color: var(--dark-soft);
 }
 
 .contact-list {
   display: grid;
   gap: 4px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .contact-list li {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-columns: 36px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
 }
 
 .contact-list i {
-  color: var(--band-soft);
-  text-align: center;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--dark-raised);
+  color: var(--dark-ink);
+}
+
+.contact-list li:first-child i {
+  background: var(--orange);
+  color: var(--on-orange);
 }
 
 .contact-list a {
-  color: var(--band-ink);
-  font-weight: 600;
-  text-decoration-color: var(--mark);
+  color: var(--dark-ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--orange);
   text-decoration-thickness: 2px;
-}
-
-.contact-list a:hover {
-  text-decoration-thickness: 4px;
+  text-underline-offset: 0.2em;
 }
 
 .contact-form {
   display: grid;
   gap: 18px;
   align-content: start;
+  padding: clamp(24px, 4vw, 40px);
 }
 
 .field {
@@ -77,18 +76,18 @@
 }
 
 .field label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .field input,
 .field textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 13px 16px;
   font: inherit;
   color: var(--ink);
-  background: var(--ground);
+  background: var(--card-soft);
   border: 2px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--r-inner);
 }
 
 .field textarea {
@@ -98,9 +97,9 @@
 
 .field input:focus-visible,
 .field textarea:focus-visible {
-  outline: 3px solid var(--mark);
-  outline-offset: 0;
-  border-color: var(--band-ink);
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--ink);
 }
 
 .field [aria-invalid='true'] {
@@ -108,11 +107,9 @@
 }
 
 .field-error {
-  color: var(--band-ink);
-  font-size: var(--step--1);
-  font-weight: 600;
-  padding-left: 10px;
-  border-left: 4px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 
 .contact-form .btn {
@@ -120,10 +117,8 @@
   min-width: 180px;
 }
 
-/* Focus ring on the navy/light band must contrast with the band itself */
-.contact a:focus-visible,
-.contact .btn:focus-visible {
-  outline-color: var(--band-ink);
+.contact-info a:focus-visible {
+  outline-color: var(--orange);
 }
 
 @media (max-width: 860px) {

@@ -11,6 +11,11 @@ import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
 
+/** Months since January 2021, the start of the career timeline. */
+function monthIndex(year: number, month: number): number {
+  return (year - 2021) * 12 + (month - 1);
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -34,22 +39,34 @@ export class AppComponent {
   private cdr = inject(ChangeDetectorRef);
 
   readonly links = [
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'hero', label: 'Home', icon: 'fa-solid fa-house' },
+    { id: 'about', label: 'About', icon: 'fa-solid fa-user' },
+    { id: 'projects', label: 'Projects', icon: 'fa-solid fa-layer-group' },
+    { id: 'experience', label: 'Experience', icon: 'fa-solid fa-briefcase' },
+    { id: 'skills', label: 'Skills', icon: 'fa-solid fa-code' },
+    { id: 'education', label: 'Education', icon: 'fa-solid fa-graduation-cap' },
+    { id: 'contact', label: 'Contact', icon: 'fa-solid fa-envelope' }
   ];
 
-  /** Every section in page order, for the scroll spy (some have no nav link). */
-  private readonly sections = ['hero', 'about', 'services', 'projects', 'experience', 'skills', 'education', 'contact'];
+  private readonly sections = ['hero', 'about', 'projects', 'experience', 'skills', 'services', 'education', 'contact'];
 
-  /** Browser UI colour (<meta name="theme-color">). Matches --ground in styles.css. */
-  private static readonly THEME_COLORS = { dark: '#0f1b30', light: '#e6eaee' };
+  /** Browser UI colour (<meta name="theme-color">). Matches --canvas in styles.css. */
+  private static readonly THEME_COLORS = { dark: '#0e0e0e', light: '#ededeb' };
+
+  // ----- Career timeline in the top bar (January 2021 to today) -----
+  private readonly now = new Date();
+  private readonly span = monthIndex(this.now.getFullYear(), this.now.getMonth() + 1) + 1;
+  private pct = (m: number) => Math.min(100, Math.max(0, (m / this.span) * 100));
+
+  readonly today = this.now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  readonly degreeAt = this.pct(monthIndex(2021, 6));
+  readonly segments = [
+    { label: 'Bitbridge', range: 'July 2022 to February 2023', start: monthIndex(2022, 7), end: monthIndex(2023, 2), current: false },
+    { label: 'LogicInfeel · now', range: 'February 2023 to now', start: monthIndex(2023, 2), end: this.span, current: true }
+  ].map(s => ({ ...s, left: this.pct(s.start), width: this.pct(s.end) - this.pct(s.start) }));
 
   isLightTheme = false;
   activeSection = 'hero';
-  scrolled = false;
   isMobileMenuOpen = false;
 
   constructor() {
@@ -67,16 +84,14 @@ export class AppComponent {
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.scrolled = window.scrollY > 8;
-
     let current = 'hero';
     for (const id of this.sections) {
       const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= 120) current = id;
+      if (el && el.getBoundingClientRect().top <= 140) current = id;
     }
-    // At the very bottom the last section may be too short to reach the top of the window
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
-    this.activeSection = current;
+    // "What I do" has no rail button of its own: keep Skills lit while it is on screen
+    this.activeSection = current === 'services' ? 'skills' : current;
   }
 
   /**
@@ -138,7 +153,6 @@ export class AppComponent {
     if (!el) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    // Move keyboard focus to the section so the next Tab continues from there
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     el.focus({ preventScroll: true });
   }

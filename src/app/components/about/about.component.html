@@ -1,32 +1,64 @@
-<section class="section">
-  <div class="container about-grid">
-    <div class="about-text">
-      <h2 class="section-title">About</h2>
-      <p class="about-lead">
-        PHP application developer with 4+ years of experience developing, deploying and supporting production
-        enterprise CRM applications for the automobile service industry.
-      </p>
-      <p>
-        I built and maintain a CodeIgniter 4 REST API backend on MySQL, connected to WhatsApp Cloud API, Firebase,
-        AWS S3, OpenAI and Yeastar PBX over PHP cURL and JSON.
-      </p>
-      <p>
-        I deploy and support it on Linux servers in AWS EC2: Apache rewrite rules, scheduled jobs with cron, and
-        live troubleshooting across production and test environments. I own features from requirement analysis and
-        architecture through to production support, work directly with clients, and mentor 2–4 developers.
-      </p>
-    </div>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">About</h2>
+  </div>
 
-    <figure class="stack">
-      <figcaption class="stack-caption">How the CRM is put together</figcaption>
-      <ol class="stack-layers">
-        @for (node of architectureNodes; track node.name) {
-          <li class="stack-layer">
-            <span class="stack-name">{{ node.name }}</span>
-            <span class="stack-desc">{{ node.desc }}</span>
+  <div class="bento">
+    <!-- Career path -->
+    <article class="tile card tile-path">
+      <span class="tile-tag"><i class="fa-solid fa-route" aria-hidden="true"></i> Path so far</span>
+      <ol class="path">
+        @for (step of path; track step.title) {
+          <li [class.path-now]="step.now">
+            <p class="path-title">{{ step.title }}</p>
+            <p class="path-meta">{{ step.meta }}</p>
           </li>
         }
       </ol>
-    </figure>
+    </article>
+
+    <!-- How I work: a four-step process the visitor can click through -->
+    <article class="tile card tile-work">
+      <span class="tile-tag"><i class="fa-solid fa-gears" aria-hidden="true"></i> How I work</span>
+      <div class="work-body" aria-live="polite">
+        <h3 class="work-title"><span class="work-num">0{{ stepIndex() + 1 }}</span> {{ steps[stepIndex()].title }}</h3>
+        <p class="work-text">{{ steps[stepIndex()].text }}</p>
+      </div>
+      <div class="stepper" role="group" aria-label="Choose a step">
+        @for (s of steps; track s.title; let i = $index) {
+          <button type="button" class="step-btn" [attr.aria-pressed]="stepIndex() === i" (click)="stepIndex.set(i)">
+            Step 0{{ i + 1 }}<span class="visually-hidden">: {{ s.title }}</span>
+          </button>
+        }
+      </div>
+    </article>
+
+    <!-- How the CRM is put together -->
+    <article class="tile card tile-stack">
+      <span class="tile-tag"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> How the CRM is built</span>
+      <ol class="layers">
+        @for (node of architectureNodes; track node.name) {
+          <li class="layer">
+            <span class="layer-name">{{ node.name }}</span>
+            <span class="layer-desc">{{ node.desc }}</span>
+          </li>
+        }
+      </ol>
+    </article>
+
+    <!-- Where: India to the UAE -->
+    <article class="tile panel-dark tile-map">
+      <span class="tile-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Where</span>
+      <svg class="route" viewBox="0 0 300 150" role="img" aria-label="A route from Thiruvananthapuram, India to Abu Dhabi and Dubai">
+        <path d="M245 120 C 200 30, 110 20, 60 52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity="0.6"/>
+        <circle cx="245" cy="120" r="8" fill="#ff6a1f"/>
+        <circle cx="60" cy="52" r="6" fill="currentColor"/>
+        <circle cx="72" cy="44" r="6" fill="currentColor"/>
+      </svg>
+      <div class="map-labels">
+        <p><strong>Thiruvananthapuram</strong><span>Where I live and work</span></p>
+        <p><strong>Abu Dhabi and Dubai</strong><span>Where the CRM is used</span></p>
+      </div>
+    </article>
   </div>
 </section>

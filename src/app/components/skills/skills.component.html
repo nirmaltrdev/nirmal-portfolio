@@ -1,21 +1,21 @@
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">Skills</h2>
-    </div>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">Skills</h2>
+    <span class="block-count">{{ skillCount }} tools in {{ skillGroups.length }} groups</span>
+  </div>
 
-    <div class="skills-layout">
-      <div class="competencies">
-        <h3 class="sub-title">Core competencies</h3>
-        <ul class="competency-list">
-          @for (c of coreCompetencies; track c) {
-            <li>{{ c }}</li>
-          }
-        </ul>
+  <div class="skills-layout">
+    <div class="card skills-card">
+      <div class="pill-group" role="group" aria-label="Filter skills by group">
+        <button type="button" class="pill" [attr.aria-pressed]="filter() === null" (click)="filter.set(null)">All</button>
+        @for (group of skillGroups; track group.category) {
+          <button type="button" class="pill" [attr.aria-pressed]="filter() === group.category"
+                  (click)="filter.set(group.category)">{{ group.category }}</button>
+        }
       </div>
 
-      <dl class="skill-table">
-        @for (group of skillGroups; track group.category) {
+      <dl class="skill-table" aria-live="polite">
+        @for (group of visibleGroups(); track group.category) {
           <div class="skill-row">
             <dt class="skill-cat">{{ group.category }}</dt>
             <dd class="chip-list">
@@ -27,5 +27,14 @@
         }
       </dl>
     </div>
+
+    <aside class="panel-dark competencies">
+      <h3 class="comp-title">Core competencies</h3>
+      <ul class="competency-list">
+        @for (c of coreCompetencies; track c) {
+          <li>{{ c }}</li>
+        }
+      </ul>
+    </aside>
   </div>
 </section>

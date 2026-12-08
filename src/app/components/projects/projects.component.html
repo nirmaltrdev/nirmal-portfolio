@@ -1,28 +1,46 @@
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-intro">Both were built for a UAE automobile dealer group. The code is proprietary, so it isn't public.</p>
-    </div>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">Projects</h2>
+    <span class="block-count">{{ projects.length }} projects, code is proprietary</span>
+  </div>
 
-    <div class="projects">
-      @for (project of projects; track project.title; let first = $first) {
-        <article class="project" [class.project--lead]="first">
-          <div class="project-side">
+  <div class="projects">
+    @for (project of projects; track project.title; let i = $index; let first = $first) {
+      <article class="project" [class.project--lead]="first">
+        <div class="project-top">
+          <span class="project-icon" aria-hidden="true">
+            <i [class]="first ? 'fa-solid fa-car-side' : 'fa-solid fa-clipboard-check'"></i>
+          </span>
+          <div class="project-heading">
             <h3 class="project-title">{{ project.title }}</h3>
-            <div class="chip-list" aria-label="Technologies">
-              @for (tech of project.technologies; track tech) {
-                <span class="chip">{{ tech }}</span>
-              }
-            </div>
+            <p class="project-kind">{{ first ? 'Production CRM, UAE' : 'Companion module to the CRM' }}</p>
           </div>
-          <div class="project-body">
-            @for (point of project.description; track point) {
-              <p>{{ point }}</p>
+          <button type="button" class="round-btn corner-btn" (click)="toggle(i)"
+                  [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'project-more-' + i"
+                  [attr.aria-label]="(isOpen(i) ? 'Show less about ' : 'Show more about ') + project.title">
+            <i class="fa-solid" [class.fa-plus]="!isOpen(i)" [class.fa-minus]="isOpen(i)" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <p class="project-summary">{{ project.description[0] }}</p>
+
+        <div class="project-more" [id]="'project-more-' + i" [hidden]="!isOpen(i)">
+          @for (point of project.description.slice(1); track point) {
+            <p>{{ point }}</p>
+          }
+        </div>
+
+        <div class="project-foot">
+          @if (first) {
+            <span class="status">In production</span>
+          }
+          <div class="chip-list" aria-label="Technologies">
+            @for (tech of project.technologies; track tech) {
+              <span class="chip">{{ tech }}</span>
             }
           </div>
-        </article>
-      }
-    </div>
+        </div>
+      </article>
+    }
   </div>
 </section>

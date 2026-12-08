@@ -1,81 +1,68 @@
 /* Global styles and design tokens.
-   Look: a vehicle service workshop. Cool concrete-grey floor, navy ink like mechanic overalls,
-   and hi-vis yellow used only as floor marking (fills and rules, never as text on a light ground).
-   One typeface, Archivo, used at different widths: expanded for display, normal for reading,
-   condensed for small labels. Fonts load from index.html. */
+   Look: a developer's workspace dashboard. Light grey canvas, white rounded cards,
+   black pills and panels, one orange accent. Urbanist throughout (loaded in index.html). */
 
 :root {
   color-scheme: light;
 
-  /* Light theme: workshop floor */
-  --ground: #e6eaee;
-  --panel: #f6f8f9;
-  --panel-raised: #ffffff;
-  --ink: #13233f;
-  --ink-soft: #3f4e66;
-  --line: #c2cad4;
-  --line-strong: #8d99a9;
-  --mark: #f2c230;
-  --mark-ink: #13233f;
-  --link: #1d4fa3;
-  --focus: #1d4fa3;
+  --canvas: #ededeb;
+  --card: #ffffff;
+  --card-soft: #f4f4f2;
+  --ink: #141414;
+  --ink-soft: #5c5c57;
+  --line: #e2e2de;
+  --line-strong: #c9c9c4;
 
-  /* Solid band (contact, buttons): navy in light theme */
-  --band: #13233f;
-  --band-ink: #eef2f6;
-  --band-soft: #b9c4d3;
-  --band-line: #2d3f5e;
+  /* Black pills, buttons and panels (they turn light in the dark theme) */
+  --dark: #151515;
+  --dark-raised: #262626;
+  --dark-ink: #f4f4f1;
+  --dark-soft: #a8a8a2;
+  --dark-line: #333333;
 
-  --danger: #b42318;
+  --orange: #ff6a1f;
+  --on-orange: #141414;
+  --ok: #23a455;
+  --danger: #c4320a;
+  --link: #b8470b;
+  --focus: #ff6a1f;
 
-  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --radius-chip: 4px;
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --r-card: 24px;
+  --r-inner: 16px;
+  --r-pill: 999px;
 
-  --container: 1200px;
-  --gutter: clamp(20px, 4vw, 40px);
-  --section-space: clamp(72px, 10vw, 128px);
+  --rail: 76px;
+  --container: 1280px;
+  --gap: 16px;
 
-  /* Type scale (about 1.25) */
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.25rem;
-  --step-2: 1.5625rem;
-  --step-3: 1.95rem;
-  --step-4: clamp(2rem, 4vw, 2.75rem);
-
-  /* Scrollbars */
-  --scrollbar-track: var(--ground);
-  --scrollbar-thumb: #a9b3bf;
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04);
+  --scrollbar-thumb: #bdbdb8;
 }
 
-/* Dark theme: night shift in the same workshop */
 html.dark-theme,
 body.dark-theme {
   color-scheme: dark;
 
-  --ground: #0f1b30;
-  --panel: #15233c;
-  --panel-raised: #1a2a46;
-  --ink: #e8edf3;
-  --ink-soft: #a9b5c6;
-  --line: #2a3a57;
-  --line-strong: #4a5d7e;
-  --mark: #f2c230;
-  --mark-ink: #13233f;
-  --link: #8fb7ff;
-  --focus: #f2c230;
+  --canvas: #0e0e0e;
+  --card: #1a1a1a;
+  --card-soft: #242424;
+  --ink: #f2f2ef;
+  --ink-soft: #a8a8a2;
+  --line: #2b2b2b;
+  --line-strong: #444444;
 
-  --band: #e8edf3;
-  --band-ink: #13233f;
-  --band-soft: #3f4e66;
-  --band-line: #c2cad4;
+  --dark: #f2f2ef;
+  --dark-raised: #dcdcd7;
+  --dark-ink: #141414;
+  --dark-soft: #55554f;
+  --dark-line: #cfcfca;
 
-  --danger: #ff8a80;
-
-  --scrollbar-thumb: #3a4c6c;
+  --link: #ff9a5c;
+  --danger: #ff8a66;
+  --shadow-card: none;
+  --scrollbar-thumb: #3a3a3a;
 }
 
 *,
@@ -90,20 +77,20 @@ body.dark-theme {
 }
 
 html {
-  background-color: var(--ground);
+  background: var(--canvas);
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scroll-padding-top: 104px;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font);
-  font-size: var(--step-0);
-  line-height: 1.6;
-  font-variation-settings: 'wdth' 100;
-  background-color: var(--ground);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  background: var(--canvas);
   color: var(--ink);
   overflow-x: hidden;
   overflow-wrap: break-word;
@@ -112,14 +99,15 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--ink);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: inherit;
 }
 
 img {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
 }
 
 a {
@@ -127,7 +115,7 @@ a {
   text-underline-offset: 0.18em;
 }
 
-ul {
+ul, ol {
   list-style: none;
 }
 
@@ -140,70 +128,73 @@ button {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
-/* Sections that receive focus after in-page navigation should not show a ring */
 section:focus {
   outline: none;
 }
 
 ::selection {
-  background: var(--mark);
-  color: var(--mark-ink);
+  background: var(--orange);
+  color: var(--on-orange);
 }
 
-/* ---------- Layout ---------- */
+/* ---------- Shared building blocks ---------- */
 
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+.block {
+  padding-top: 56px;
 }
 
-.section {
-  padding: var(--section-space) 0 0;
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
 }
 
-/* Section heading: expanded type on a short yellow floor marking */
-.section-head {
-  display: grid;
-  gap: 14px;
-  max-width: 62ch;
-  margin-bottom: clamp(36px, 5vw, 56px);
+.panel-dark {
+  background: var(--dark);
+  color: var(--dark-ink);
+  border-radius: var(--r-card);
 }
 
-.section-title {
-  font-size: var(--step-4);
-  font-variation-settings: 'wdth' 125;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+/* Block header row: title, count, then controls */
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 18px;
 }
 
-.section-title::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 8px;
-  margin-top: 16px;
-  background: var(--mark);
+.block-title {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
 }
 
-.section-intro {
+.block-count {
   color: var(--ink-soft);
-  font-size: var(--step-1);
-  line-height: 1.5;
-}
-
-/* Small labels: condensed, sentence case */
-.label {
-  font-size: var(--step--1);
-  font-variation-settings: 'wdth' 75;
+  font-size: 0.95rem;
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}
+
+/* Small tag at the top of a tile, e.g. "Experience" */
+.tile-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--card-soft);
   color: var(--ink-soft);
-  letter-spacing: 0.01em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.panel-dark .tile-tag {
+  background: var(--dark-raised);
+  color: var(--dark-soft);
 }
 
 /* ---------- Buttons ---------- */
@@ -215,44 +206,42 @@ section:focus {
   gap: 10px;
   min-height: 48px;
   padding: 0 22px;
-  border: 2px solid transparent;
-  border-radius: var(--radius-control);
+  border: 0;
+  border-radius: var(--r-pill);
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 650;
-  font-variation-settings: 'wdth' 100;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.btn-primary {
-  background: var(--band);
-  color: var(--band-ink);
+.btn-dark {
+  background: var(--dark);
+  color: var(--dark-ink);
 }
 
-.btn-primary:hover {
-  background: var(--ink-soft);
+.btn-dark:hover {
+  background: var(--dark-raised);
 }
 
-.btn-outline {
-  background: transparent;
+.btn-light {
+  background: var(--card);
   color: var(--ink);
-  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
-.btn-outline:hover {
-  background: var(--ink);
-  color: var(--ground);
+.btn-light:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
-.btn-mark {
-  background: var(--mark);
-  color: var(--mark-ink);
+.btn-orange {
+  background: var(--orange);
+  color: var(--on-orange);
 }
 
-.btn-mark:hover {
-  background: #ffd45a;
+.btn-orange:hover {
+  background: #ff8040;
 }
 
 .btn:disabled {
@@ -260,25 +249,113 @@ section:focus {
   cursor: not-allowed;
 }
 
-/* ---------- Chips (skills, tech) ---------- */
-
-.chip {
+/* Round icon button: card-corner arrows, theme toggle */
+.round-btn {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-chip);
-  font-size: var(--step--1);
-  font-variation-settings: 'wdth' 87.5;
-  line-height: 1.4;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
   color: var(--ink);
-  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.2s ease;
+}
+
+.round-btn:hover {
+  background: var(--dark);
+  color: var(--dark-ink);
+}
+
+.round-btn--dark {
+  background: var(--dark);
+  color: var(--dark-ink);
+  box-shadow: none;
+}
+
+.round-btn--dark:hover {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+/* ---------- Pills and chips ---------- */
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.95rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pill[aria-pressed='true'] {
+  background: var(--dark);
+  color: var(--dark-ink);
+  box-shadow: none;
 }
 
 .chip-list {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: var(--card-soft);
+  color: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* Status pill: dot + label */
+.status {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--card-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.status--done::before {
+  background: var(--ink-soft);
 }
 
 /* ---------- Utilities ---------- */
@@ -298,27 +375,26 @@ section:focus {
 .skip-link {
   position: absolute;
   left: 16px;
-  top: -60px;
+  top: -80px;
   z-index: 2000;
-  padding: 10px 16px;
-  background: var(--mark);
-  color: var(--mark-ink);
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  background: var(--orange);
+  color: var(--on-orange);
   font-weight: 700;
-  border-radius: var(--radius-control);
 }
 
 .skip-link:focus {
   top: 16px;
 }
 
-/* ---------- ng-zorro toast messages ---------- */
-
+/* ng-zorro toast messages */
 .ant-message-notice-content {
   font-family: var(--font);
-  background: var(--panel-raised) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control) !important;
+  font-weight: 650;
+  background: var(--dark) !important;
+  color: var(--dark-ink) !important;
+  border-radius: var(--r-pill) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

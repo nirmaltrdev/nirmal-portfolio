@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 
 @Component({
@@ -9,4 +9,17 @@ import { PortfolioDataService } from '../../services/portfolio-data.service';
 })
 export class ProjectsComponent {
   readonly projects = inject(PortfolioDataService).projects;
+
+  private open = signal<ReadonlySet<number>>(new Set());
+
+  isOpen(i: number): boolean {
+    return this.open().has(i);
+  }
+
+  toggle(i: number): void {
+    const next = new Set(this.open());
+    if (next.has(i)) next.delete(i);
+    else next.add(i);
+    this.open.set(next);
+  }
 }

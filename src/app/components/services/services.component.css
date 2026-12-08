@@ -5,38 +5,42 @@
 .services {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 2px solid var(--ink);
+  gap: var(--gap);
 }
 
 .service {
-  padding: 24px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
 }
 
-.service + .service {
-  padding-left: 28px;
-  border-left: 1px solid var(--line);
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--card-soft);
+  margin-bottom: 8px;
+}
+
+.service:first-child .service-icon {
+  background: var(--orange);
+  color: var(--on-orange);
 }
 
 .service-title {
-  font-size: var(--step-1);
-  font-variation-settings: 'wdth' 110;
+  font-size: 1.2rem;
 }
 
 .service-desc {
-  margin-top: 12px;
   color: var(--ink-soft);
-  font-size: 1rem;
+  line-height: 1.55;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .services {
     grid-template-columns: 1fr;
-  }
-
-  .service,
-  .service + .service {
-    padding: 22px 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--line);
   }
 }

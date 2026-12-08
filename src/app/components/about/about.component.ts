@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-about',
@@ -7,7 +7,34 @@ import { Component } from '@angular/core';
   styleUrls: ['./about.component.css']
 })
 export class AboutComponent {
-  /** Layers of the production CRM, from what the user sees down to the services it calls. */
+  readonly path = [
+    { title: 'Software Engineer, LogicInfeel', meta: 'Feb 2023 – present', now: true },
+    { title: 'Software Engineer, Bitbridge Technologies', meta: 'Jul 2022 – Feb 2023', now: false },
+    { title: 'B.Tech, Computer Science and Engineering', meta: 'APJ Abdul Kalam Technological University, 2021', now: false }
+  ];
+
+  /** From requirement analysis to production support, in the order the work happens. */
+  readonly steps = [
+    {
+      title: 'Requirements',
+      text: 'I work directly with client stakeholders on requirements, testing and production issues.'
+    },
+    {
+      title: 'Architecture',
+      text: 'I design and maintain the MySQL databases across two production environments. I also audited both production backend codebases and planned a shared core with environment-specific modules.'
+    },
+    {
+      title: 'Build',
+      text: 'CodeIgniter 4 REST API returning JSON to an Angular 15 frontend, tested and documented with Postman, secured with JWT and role-based access control.'
+    },
+    {
+      title: 'Deploy and support',
+      text: 'Releases go to Linux servers on AWS EC2 over SSH. I keep live and test environments apart, run cron jobs, and troubleshoot live issues.'
+    }
+  ];
+
+  readonly stepIndex = signal(0);
+
   readonly architectureNodes = [
     { name: 'Angular 15 and TypeScript', desc: 'CRM frontend that consumes the JSON REST API' },
     { name: 'CodeIgniter 4 REST API (PHP)', desc: 'JSON backend with JWT authentication and role-based access control' },

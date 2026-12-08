@@ -1,16 +1,15 @@
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">What I do</h2>
-    </div>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">What I do</h2>
+  </div>
 
-    <div class="services">
-      @for (service of services; track service.title) {
-        <article class="service">
-          <h3 class="service-title">{{ service.title }}</h3>
-          <p class="service-desc">{{ service.description }}</p>
-        </article>
-      }
-    </div>
+  <div class="services">
+    @for (service of services; track service.title) {
+      <article class="service card">
+        <span class="service-icon" aria-hidden="true"><i [class]="service.icon"></i></span>
+        <h3 class="service-title">{{ service.title }}</h3>
+        <p class="service-desc">{{ service.description }}</p>
+      </article>
+    }
   </div>
 </section>

@@ -2,192 +2,270 @@
   display: block;
 }
 
-/* ---------- Headline result ---------- */
-
-.speedup {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
-  padding: clamp(24px, 3.5vw, 40px);
-  background: var(--band);
-  color: var(--band-ink);
-  border-radius: var(--radius-panel);
-}
-
-.speedup-title {
-  color: var(--band-ink);
-  font-size: var(--step-3);
-  font-variation-settings: 'wdth' 120;
-  font-weight: 800;
-}
-
-.speedup-text p {
-  margin-top: 12px;
-  color: var(--band-soft);
-}
-
-.speedup-chart {
-  display: grid;
-  gap: 14px;
-}
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 88px;
-  gap: 14px;
-  align-items: center;
-}
-
-.bar-label,
-.bar-value {
-  font-weight: 650;
-  font-variation-settings: 'wdth' 87.5;
-}
-
-.bar-value {
-  text-align: right;
-}
-
-.bar-track {
-  display: block;
-  height: 28px;
-  border-radius: 3px;
-  background: var(--band-line);
-}
-
-.bar {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--mark);
-  box-shadow: inset 0 0 0 2px var(--band-ink);
-}
-
-.bar--before {
-  width: 100%;
-}
-
-/* 2 s of 60 s, with a minimum so the sliver stays visible */
-.bar--after {
-  width: max(3.33%, 6px);
-}
-
-.speedup-chart .label {
-  color: var(--band-soft);
-}
-
-/* ---------- Other results ---------- */
-
-.results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 0 40px;
-  margin-top: 40px;
-}
-
-.result {
-  padding: 20px 0;
-  border-top: 1px solid var(--line-strong);
-}
-
-.result-title {
-  font-size: var(--step-0);
-  font-variation-settings: 'wdth' 110;
-}
-
-.result p {
-  margin-top: 6px;
-  color: var(--ink-soft);
-  font-size: 1rem;
-}
-
-/* ---------- Jobs timeline ---------- */
+/* ---------- Role cards ---------- */
 
 .jobs {
-  list-style: none;
-  margin-top: clamp(48px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--gap);
+  align-items: start;
 }
 
 .job {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.job--current {
+  background: var(--dark);
+  color: var(--dark-ink);
+}
+
+.job-top {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 32px;
-  padding: 32px 0;
-  border-top: 2px solid var(--ink);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
 }
 
-.job-period {
-  font-weight: 650;
-  font-variation-settings: 'wdth' 87.5;
+.job-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card-soft);
+  font-weight: 900;
 }
 
-.job-role {
-  font-size: var(--step-2);
-  font-variation-settings: 'wdth' 115;
+.job--current .job-avatar {
+  background: var(--orange);
+  color: var(--on-orange);
 }
 
 .job-company {
-  margin-top: 4px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.job-place {
+  font-size: 0.85rem;
   color: var(--ink-soft);
+}
+
+.job--current .job-place,
+.job--current .job-date {
+  color: var(--dark-soft);
+}
+
+.corner-btn {
+  margin: -8px -8px 0 0;
+}
+
+.job--current .corner-btn {
+  background: var(--dark-raised);
+  color: var(--dark-ink);
+  box-shadow: none;
+}
+
+.job--current .corner-btn:hover {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+.job-role {
+  margin-top: 6px;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+.job-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 650;
 }
 
 .job-points {
   display: grid;
   gap: 10px;
-  margin-top: 20px;
-  max-width: 72ch;
+  margin-top: 6px;
 }
 
 .job-points li {
   position: relative;
-  padding-left: 22px;
+  padding-left: 18px;
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
 
 .job-points li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.62em;
-  width: 10px;
-  height: 4px;
-  background: var(--mark);
-  outline: 1px solid var(--ink);
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
 }
 
-.more-btn {
-  margin-top: 16px;
+.job-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.job--current .status {
+  background: var(--dark-raised);
+}
+
+.link-btn {
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-control);
-  background: transparent;
-  font-weight: 600;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
-.more-btn:hover {
-  background: var(--ink);
-  color: var(--ground);
+/* ---------- Results ---------- */
+
+.results-head {
+  margin-top: 36px;
 }
 
-.job-tech {
-  margin-top: 20px;
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
 }
 
-@media (max-width: 860px) {
-  .speedup {
+.result-feature {
+  grid-column: span 2;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+
+.result-feature .tile-tag {
+  align-self: flex-start;
+}
+
+.feature-text {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.35;
+  max-width: 40ch;
+}
+
+.chart {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 64px;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.bar-row strong {
+  text-align: right;
+}
+
+.bar-track {
+  display: block;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--dark-raised);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--orange);
+}
+
+.bar--before {
+  width: 100%;
+}
+
+/* 2 s of 60 s, with a floor so the sliver stays visible */
+.bar--after {
+  width: max(3.33%, 12px);
+}
+
+.chart figcaption {
+  font-size: 0.85rem;
+  color: var(--dark-soft);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+}
+
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card-soft);
+  margin-bottom: 6px;
+}
+
+.result-title {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.result-text {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1100px) {
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .result-feature {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .jobs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .results {
     grid-template-columns: 1fr;
   }
 
-  .job {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-
-@media (max-width: 420px) {
-  .bar-row {
-    grid-template-columns: 52px minmax(0, 1fr) 72px;
-    gap: 10px;
+  .result-feature {
+    grid-column: auto;
   }
 }
