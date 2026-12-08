@@ -1,62 +1,69 @@
-<section class="hero">
-  <!-- The container yard: a crane lowers the intro, crates below jump to each section -->
-  <div class="yard">
-    <div class="beam" aria-hidden="true"><span class="trolley"></span></div>
+<section class="hero" (pointermove)="tilt($event)" (pointerleave)="resetTilt()">
+  <h1 class="hero-title chrome">Hi, I'm Nirmal</h1>
 
-    <div class="rig">
-      <div class="lift" aria-hidden="true">
-        <span class="cable"></span>
-        <span class="hook"></span>
-        <svg class="slings" viewBox="0 0 400 44" preserveAspectRatio="none">
-          <path d="M200 0 L8 44 M200 0 L392 44" />
-        </svg>
-      </div>
+  <div class="stage">
+    <app-gloss-icon shape="code" class="gi gi--code float" />
+    <app-gloss-icon shape="db" class="gi gi--db float float--slow" />
+    <app-gloss-icon shape="cloud" class="gi gi--cloud float float--slow" />
+    <app-gloss-icon shape="cursor" class="gi gi--cursor float" />
 
-      <div class="box">
-        <div class="box-top">
-          <img class="box-photo" src="assets/profile.jpg" alt="Portrait of Nirmal T R" width="600" height="600" fetchpriority="high">
-          <span class="box-plate">Software Engineer, LogicInfeel</span>
-        </div>
-
-        <h1 class="box-title">
-          Hi, I'm Nirmal T R, a PHP application developer at LogicInfeel.
-          <span class="box-prev">Previously at Bitbridge Technologies.</span>
-        </h1>
-
-        <p class="box-lead">
-          I build, deploy and support the CRM that automobile service centers in Abu Dhabi and Dubai use every day:
-          PHP, CodeIgniter 4 and MySQL behind an Angular 15 frontend, running on Linux servers in AWS EC2.
-        </p>
-
-        <div class="box-actions">
-          <a class="btn btn-orange" href="mailto:nirmaltrejilal@gmail.com">
-            <i class="fas fa-envelope" aria-hidden="true"></i> Email me
-          </a>
-          <a class="btn box-btn" href="assets/Nirmal_TR.pdf" download="Nirmal_TR.pdf">
-            <i class="fas fa-download" aria-hidden="true"></i> Resume (PDF)
-          </a>
-          <span class="box-where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Thiruvananthapuram, India</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="ground">
-      <nav class="crates" aria-label="Jump to a section">
-        @for (c of crates; track c.id) {
-          <a [class]="'crate crate--' + c.tone" [href]="'#' + c.id" (click)="go(c.id, $event)">
-            <i [class]="c.icon" aria-hidden="true"></i>
-            <span>{{ c.label }}</span>
-          </a>
+    <figure class="tower" [style.transform]="transform()">
+      <ul class="layers">
+        @for (l of layers; track l.key; let i = $index) {
+          <li class="layer" [style.--i]="i">
+            <svg class="slab" viewBox="-170 -100 340 230" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient [attr.id]="'tw-top-' + l.key" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" [attr.stop-color]="l.top[0]" />
+                  <stop offset="1" [attr.stop-color]="l.top[1]" />
+                </linearGradient>
+                <linearGradient [attr.id]="'tw-side-' + l.key" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" [attr.stop-color]="l.side[0]" />
+                  <stop offset="1" [attr.stop-color]="l.side[1]" />
+                </linearGradient>
+                <linearGradient [attr.id]="'tw-sheen-' + l.key" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.6" />
+                  <stop offset="0.45" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Thickness: the same rounded square one step lower, joined by a band -->
+              <g [attr.fill]="'url(#tw-side-' + l.key + ')'">
+                <rect x="-100" y="-100" width="200" height="200" rx="36" transform="matrix(0.866 0.5 -0.866 0.5 0 34)" />
+                <rect x="-155" y="0" width="310" height="34" />
+              </g>
+              <!-- Top face, then its gloss -->
+              <g transform="matrix(0.866 0.5 -0.866 0.5 0 0)">
+                <rect x="-100" y="-100" width="200" height="200" rx="36" [attr.fill]="'url(#tw-top-' + l.key + ')'" />
+                <rect x="-100" y="-100" width="200" height="200" rx="36" [attr.fill]="'url(#tw-sheen-' + l.key + ')'"
+                      stroke="#fff" stroke-opacity="0.45" stroke-width="2" />
+              </g>
+            </svg>
+            <span class="layer-tag"><strong>{{ l.name }}</strong> <span class="tag-tech">{{ l.tech }}</span></span>
+          </li>
         }
-      </nav>
-      <p class="word" aria-hidden="true">Full&nbsp;stack</p>
+      </ul>
+    </figure>
+  </div>
+
+  <div class="hero-foot">
+    <p class="hero-caption">
+      Full-stack developer at LogicInfeel, previously at Bitbridge Technologies.
+      I build the Angular frontend, PHP API and MySQL databases of the CRM that automobile service centers in Abu Dhabi and Dubai use every day.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="assets/Nirmal_TR.pdf" download="Nirmal_TR.pdf">
+        <i class="fas fa-download" aria-hidden="true"></i> Resume (PDF)
+      </a>
+      <a class="btn btn-accent" href="mailto:nirmaltrejilal@gmail.com">
+        <i class="fas fa-envelope" aria-hidden="true"></i> Email me
+      </a>
     </div>
   </div>
 
   <ul class="stats" aria-label="Key numbers">
-    <li><strong>4+</strong><span>years building production software</span></li>
-    <li><strong>5</strong><span>platforms integrated into one CRM</span></li>
-    <li><strong>2</strong><span>production environments, one shared core</span></li>
-    <li><strong>2–4</strong><span>developers mentored</span></li>
+    <li><strong class="chrome">4+</strong><span>years building production software</span></li>
+    <li><strong class="chrome">5</strong><span>platforms integrated into one CRM</span></li>
+    <li><strong class="chrome">2</strong><span>production environments, one shared core</span></li>
+    <li><strong class="chrome">2–4</strong><span>developers mentored</span></li>
   </ul>
 </section>

@@ -3,7 +3,7 @@
 }
 
 .footer {
-  margin-top: 56px;
+  margin-top: 3.5rem;
 }
 
 .footer-inner {
@@ -11,9 +11,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   /* Room on the right for the floating chat button */
-  padding: 20px 96px 28px 24px;
+  padding: 1.25rem 6rem 1.75rem 1.5rem;
   border-radius: var(--r-card) var(--r-card) 0 0;
   background: var(--card);
   color: var(--ink-soft);
@@ -22,14 +22,14 @@
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .footer-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 2.5rem;
+  padding: 0 1rem;
   border-radius: var(--r-pill);
   background: var(--card-soft);
   color: var(--ink);
@@ -38,13 +38,13 @@
 }
 
 .footer-links a:hover {
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 @media (max-width: 560px) {
   .footer-inner {
-    padding-right: 24px;
-    padding-bottom: 96px;
+    padding-right: 1.5rem;
+    padding-bottom: 6rem;
   }
 }

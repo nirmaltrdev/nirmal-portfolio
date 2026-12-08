@@ -1,4 +1,4 @@
-import { Component, inject, DestroyRef, HostListener, ChangeDetectorRef } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
@@ -10,11 +10,6 @@ import { ServicesComponent } from './components/services/services.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
-
-/** Months since January 2021, the start of the career timeline. */
-function monthIndex(year: number, month: number): number {
-  return (year - 2021) * 12 + (month - 1);
-}
 
 @Component({
   selector: 'app-root',
@@ -35,9 +30,6 @@ function monthIndex(year: number, month: number): number {
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  private destroyRef = inject(DestroyRef);
-  private cdr = inject(ChangeDetectorRef);
-
   readonly links = [
     { id: 'hero', label: 'Home', icon: 'fa-solid fa-house' },
     { id: 'about', label: 'About', icon: 'fa-solid fa-user' },
@@ -48,22 +40,13 @@ export class AppComponent {
     { id: 'contact', label: 'Contact', icon: 'fa-solid fa-envelope' }
   ];
 
+  /** The top nav shows the main sections; the mobile menu shows all of them. */
+  readonly navLinks = this.links.filter(l => ['about', 'projects', 'experience', 'skills'].includes(l.id));
+
   private readonly sections = ['hero', 'about', 'projects', 'experience', 'skills', 'services', 'education', 'contact'];
 
   /** Browser UI colour (<meta name="theme-color">). Matches --canvas in styles.css. */
-  private static readonly THEME_COLORS = { dark: '#0e0e0e', light: '#ededeb' };
-
-  // ----- Career timeline in the top bar (January 2021 to today) -----
-  private readonly now = new Date();
-  private readonly span = monthIndex(this.now.getFullYear(), this.now.getMonth() + 1) + 1;
-  private pct = (m: number) => Math.min(100, Math.max(0, (m / this.span) * 100));
-
-  readonly today = this.now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  readonly degreeAt = this.pct(monthIndex(2021, 6));
-  readonly segments = [
-    { label: 'Bitbridge', range: 'July 2022 to February 2023', start: monthIndex(2022, 7), end: monthIndex(2023, 2), current: false },
-    { label: 'LogicInfeel · now', range: 'February 2023 to now', start: monthIndex(2023, 2), end: this.span, current: true }
-  ].map(s => ({ ...s, left: this.pct(s.start), width: this.pct(s.end) - this.pct(s.start) }));
+  private static readonly THEME_COLORS = { dark: '#0a0a0c', light: '#f1f1f3' };
 
   isLightTheme = false;
   activeSection = 'hero';
@@ -90,30 +73,18 @@ export class AppComponent {
       if (el && el.getBoundingClientRect().top <= 140) current = id;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
-    // "What I do" has no rail button of its own: keep Skills lit while it is on screen
+    // "What I do" has no nav link of its own: keep Skills lit while it is on screen
     this.activeSection = current === 'services' ? 'skills' : current;
   }
 
   /**
    * The inline script in index.html already applied the right theme before Angular booted
-   * (saved choice, else the OS preference). Mirror it here and keep following the OS setting
-   * until the visitor makes an explicit choice.
+   * (the saved choice, else dark). Mirror it here.
    */
   private checkSavedTheme(): void {
     if (typeof document === 'undefined') return;
     this.isLightTheme = document.documentElement.classList.contains('light-theme');
     this.applyTheme(this.isLightTheme);
-
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const systemLight = window.matchMedia('(prefers-color-scheme: light)');
-    const onSystemChange = (e: MediaQueryListEvent) => {
-      if (this.getSavedTheme()) return; // an explicit choice wins over the OS setting
-      this.isLightTheme = e.matches;
-      this.applyTheme(this.isLightTheme);
-      this.cdr.markForCheck();
-    };
-    systemLight.addEventListener?.('change', onSystemChange);
-    this.destroyRef.onDestroy(() => systemLight.removeEventListener?.('change', onSystemChange));
   }
 
   toggleTheme(): void {
@@ -123,14 +94,6 @@ export class AppComponent {
       localStorage.setItem('theme', this.isLightTheme ? 'light' : 'dark');
     } catch {
       /* storage unavailable (private mode): the theme still switches for this visit */
-    }
-  }
-
-  private getSavedTheme(): string | null {
-    try {
-      return localStorage.getItem('theme');
-    } catch {
-      return null;
     }
   }
 

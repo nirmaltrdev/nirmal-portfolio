@@ -2,45 +2,56 @@
   display: block;
 }
 
+/* The white slab, as in the reference's services panel (black in the light theme) */
+.slab {
+  padding: clamp(2.25rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem);
+  border-radius: clamp(1.75rem, 4vw, 3rem);
+}
+
 .services {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
 }
 
 .service {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 24px;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem 1.75rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--dark-line);
 }
 
 .service-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--card-soft);
-  margin-bottom: 8px;
-}
-
-.service:first-child .service-icon {
-  background: var(--orange);
-  color: var(--on-orange);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.125rem;
+  background: var(--accent-grad);
+  color: var(--on-accent-grad);
+  font-size: 1.2rem;
+  box-shadow: var(--accent-glow);
 }
 
 .service-title {
-  font-size: 1.2rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  letter-spacing: -0.02em;
 }
 
 .service-desc {
-  color: var(--ink-soft);
-  line-height: 1.55;
+  color: var(--dark-soft);
+  line-height: 1.6;
 }
 
-@media (max-width: 960px) {
-  .services {
-    grid-template-columns: 1fr;
+@media (max-width: 860px) {
+  .service {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .service-desc {
+    grid-column: 1 / -1;
   }
 }

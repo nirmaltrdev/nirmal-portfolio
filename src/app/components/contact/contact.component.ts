@@ -80,6 +80,8 @@ export class ContactComponent {
         }
       });
       this.message.error('Fill in your name, a valid email address and a message.');
+      // Move the cursor to the first field that needs fixing
+      setTimeout(() => (document.querySelector('.contact-form [aria-invalid="true"]') as HTMLElement | null)?.focus());
     }
   }
 }

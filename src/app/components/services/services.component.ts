@@ -16,7 +16,7 @@ export class ServicesComponent {
     {
       icon: 'fa-solid fa-plug',
       title: 'PHP REST APIs and integrations',
-      description: 'CodeIgniter 4 REST API backend on MySQL, returning JSON to an Angular 15 frontend, integrated with WhatsApp Cloud API, Firebase Cloud Messaging, AWS S3, OpenAI and Yeastar PBX using PHP cURL, and secured with JWT authentication and role-based access control.'
+      description: 'CodeIgniter 4 REST API backend on MySQL behind an Angular 15 frontend, integrated with WhatsApp Cloud API, Firebase Cloud Messaging, AWS S3, OpenAI and Yeastar PBX using PHP cURL, and secured with JWT authentication and role-based access control.'
     },
     {
       icon: 'fa-solid fa-server',

@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
+import { GlossIconComponent } from '../gloss-icon/gloss-icon.component';
 
 @Component({
   selector: 'app-about',
   standalone: true,
+  imports: [GlossIconComponent],
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css']
 })
@@ -25,7 +27,7 @@ export class AboutComponent {
     },
     {
       title: 'Build',
-      text: 'CodeIgniter 4 REST API returning JSON to an Angular 15 frontend, tested and documented with Postman, secured with JWT and role-based access control.'
+      text: 'Angular 15 frontend with reactive forms and NgRx, on a CodeIgniter 4 REST API tested and documented with Postman and secured with JWT and role-based access control.'
     },
     {
       title: 'Deploy and support',
@@ -38,6 +40,7 @@ export class AboutComponent {
   readonly architectureNodes = [
     { name: 'Angular 15 and TypeScript', desc: 'CRM frontend that consumes the JSON REST API' },
     { name: 'CodeIgniter 4 REST API (PHP)', desc: 'JSON backend with JWT authentication and role-based access control' },
+    { name: 'Java and Spring Boot', desc: 'Inspection module: reports linked to job cards, PDFs and expiring share links' },
     { name: 'MySQL', desc: 'Two production environments and a shared common database' },
     { name: 'AWS EC2 and AWS S3', desc: 'Linux, Apache and cron on EC2; media and PDF storage on S3' },
     { name: 'External integrations', desc: 'WhatsApp Cloud API, Firebase, OpenAI, Yeastar PBX' }

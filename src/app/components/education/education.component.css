@@ -12,13 +12,13 @@
 .edu-main {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 24px;
+  gap: 0.625rem;
+  padding: 1.5rem;
 }
 
 .edu-main .tile-tag {
   align-self: flex-start;
-  margin-bottom: 6px;
+  margin-bottom: 0.375rem;
 }
 
 .degree {
@@ -34,9 +34,9 @@
 .doc-tile {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 14px;
-  padding: 14px;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+  padding: 0.875rem;
   border-radius: var(--r-inner);
   background: var(--dark-raised);
   color: inherit;
@@ -50,11 +50,11 @@
 .doc-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 52px;
-  border-radius: 10px;
-  background: var(--orange);
-  color: var(--on-orange);
+  width: 2.75rem;
+  height: 3.25rem;
+  border-radius: 0.625rem;
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 1.2rem;
   transition: transform 0.2s ease;
 }
@@ -74,16 +74,16 @@
 }
 
 .edu-card {
-  padding: 24px;
+  padding: 1.5rem;
 }
 
 .edu-title {
   font-size: 1.15rem;
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem;
 }
 
 .edu-title--spaced {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 .entries {
@@ -91,7 +91,7 @@
 }
 
 .entry {
-  padding: 12px 0;
+  padding: 0.75rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -111,8 +111,10 @@
 }
 
 .entry-link {
-  display: inline-block;
-  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
   color: var(--link);
   font-weight: 700;
 }

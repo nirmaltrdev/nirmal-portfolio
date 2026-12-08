@@ -58,6 +58,8 @@ export interface Achievement {
 export class PortfolioDataService {
 
   coreCompetencies: string[] = [
+    'Full-Stack Development (Angular, PHP, MySQL)',
+    'Angular and TypeScript Frontends',
     'PHP Application Development',
     'REST API Design and Integration',
     'MySQL Database Design and Optimization',
@@ -70,26 +72,27 @@ export class PortfolioDataService {
     'Team Mentoring and Client Communication'
   ];
 
+  // Kept in step with the resume (resume/resume.html)
   skills: SkillGroup[] = [
+    {
+      category: 'Frontend',
+      icon: 'layout',
+      skills: ['Angular 15', 'TypeScript', 'RxJS', 'NgRx', 'Reactive Forms', 'HTTP Interceptors', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS']
+    },
     {
       category: 'Backend',
       icon: 'database',
-      skills: ['PHP (7.4 / 8.0)', 'CodeIgniter 4', 'REST APIs', 'JSON', 'cURL', 'Java', 'Spring Boot', 'Node.js']
+      skills: ['PHP 8 (7.4 / 8.0)', 'CodeIgniter 4', 'REST APIs', 'JSON', 'cURL', 'Java', 'Spring Boot']
     },
     {
       category: 'Databases',
       icon: 'hdd',
-      skills: ['MySQL', 'MariaDB', 'MongoDB', 'Database Design', 'Complex SQL (joins, subqueries, transactions)', 'Query Optimization', 'Migrations', 'Backup and Restore']
+      skills: ['MySQL 8', 'MariaDB', 'Schema Design', 'Complex SQL (joins, subqueries, transactions)', 'Indexing and Query Optimization', 'Migrations', 'Backup and Restore']
     },
     {
-      category: 'Web Server & Hosting',
+      category: 'Cloud and Hosting',
       icon: 'server',
-      skills: ['Apache (mod_rewrite, .htaccess)', 'Linux', 'AWS EC2', 'AWS S3', 'Cron Jobs', 'SSH (PuTTY)', 'FileZilla']
-    },
-    {
-      category: 'Frontend',
-      icon: 'layout',
-      skills: ['Angular 15', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'NgRx']
+      skills: ['Linux', 'AWS EC2', 'AWS S3', 'Apache (mod_rewrite, .htaccess)', 'Cron Jobs', 'SSH']
     },
     {
       category: 'Integrations',
@@ -99,17 +102,12 @@ export class PortfolioDataService {
     {
       category: 'Security',
       icon: 'shield',
-      skills: ['JWT', 'OAuth', 'Role-Based Access Control', 'CORS', 'IP Allow-Listing', 'Secure File Upload Validation']
+      skills: ['JWT', 'Role-Based Access Control', 'CORS', 'IP Allow-Listing', 'Secure File Upload Validation']
     },
     {
       category: 'Tools',
       icon: 'screwdriver-wrench',
-      skills: ['Git', 'GitHub', 'Postman', 'PHPUnit', 'PHPStan', 'MySQL Workbench', 'XAMPP', 'VS Code', 'mPDF']
-    },
-    {
-      category: 'Practices',
-      icon: 'list-check',
-      skills: ['Enterprise CRM Development', 'System Architecture', 'API Integration', 'Production Support', 'Requirement Analysis', 'Code Review', 'Agile', 'Mentoring']
+      skills: ['Git', 'GitHub', 'Postman', 'PHPUnit', 'PHPStan', 'MySQL Workbench', 'VS Code', 'mPDF']
     }
   ];
 
@@ -155,7 +153,7 @@ export class PortfolioDataService {
         'Real-time WhatsApp chat with Socket.IO, push notifications with Firebase, call-center integration with Yeastar PBX, AI-powered chat summaries and lead scoring with OpenAI, plus dashboards and PDF reporting across modules.',
         'Runs as two separate production environments with a shared core and region-specific modules, each with its own live and test setup.'
       ],
-      technologies: ['PHP', 'CodeIgniter 4', 'MySQL', 'Angular 15', 'TypeScript', 'REST APIs', 'AWS EC2', 'AWS S3', 'Apache', 'Linux', 'Socket.IO'],
+      technologies: ['Angular 15', 'TypeScript', 'PHP', 'CodeIgniter 4', 'MySQL', 'Java', 'Spring Boot', 'REST APIs', 'AWS EC2', 'AWS S3', 'Apache', 'Linux', 'Socket.IO'],
       icon: 'user-switch',
       github: 'https://github.com/nirmaltrdev'
     },
@@ -175,28 +173,23 @@ export class PortfolioDataService {
   experiences: Experience[] = [
     {
       role: 'Software Engineer',
-      company: 'LogicInfeel, Trivandrum, Kerala, India',
+      company: 'LogicInfeel, Thiruvananthapuram, Kerala, India',
       duration: 'Feb 2023 – Present',
       description: [
-        "Develop, deploy and support the company's main production CRM for a UAE automobile dealer group (see Projects).",
-        'Built and maintain the CodeIgniter 4 REST API backend, returning JSON to an Angular 15 frontend, and tested and documented the APIs with Postman.',
-        'Integrated third-party APIs over PHP cURL: WhatsApp Cloud API (messaging, templates, webhooks), Firebase Cloud Messaging with Google OAuth2, AWS S3 media storage, OpenAI and Yeastar PBX.',
-        'Deploy and support backend releases on Linux-based AWS EC2 servers using SSH (PuTTY) and FileZilla. Manage separate live and test environments and environment-specific configuration, and preserve production-specific changes during releases.',
-        'Configured Apache mod_rewrite rules for front-controller routing, canonical redirects and JWT Authorization header handling, and hardened upload directories against script execution.',
-        'Built scheduled background jobs with CodeIgniter Spark commands run by Linux cron. These include a per-minute WhatsApp bulk sender with throttling and error handling, automated appointment status updates, and background media uploads to AWS S3.',
-        'Built PDF report generation with mPDF for job cards, quotations and inspection reports, with files stored in AWS S3.',
-        'Design and maintain MySQL databases across two production environments and their test setups, including a shared common database, schema design and database migrations.',
-        'Reduced a core CRM search query from over 60 seconds to under 2 seconds through SQL query optimization: removing unnecessary LEFT JOINs, splitting complex OR conditions and removing unindexed function calls on filtered columns.',
-        'Wrote complex multi-table SQL with joins, subqueries and transactions, including transactional Excel bulk imports that roll back on failure.',
-        'Restore MySQL backups using MySQL Workbench and the MySQL command line, and troubleshoot data and configuration differences between production, test and local environments.',
-        'Implemented JWT authentication, role-based access control (RBAC), IP allow-listing, CORS, file upload validation and a user activity audit log.',
-        'Audited two production backend codebases and planned a shared core with environment-specific modules.',
-        'Mentored 2–4 developers through code reviews. Worked directly with client stakeholders on requirements, testing and production issues.'
+        "Build and maintain the company's main production CRM for a UAE automobile dealer group across an Angular 15 frontend, a CodeIgniter 4 REST API and MySQL (see Projects).",
+        'Built Angular screens with TypeScript and reactive forms, including live line-item and labour-discount totals for multi-version service quotations, and used NgRx for session state and the real-time incoming-call popup for call-center agents.',
+        'Stopped duplicate WhatsApp quote sends by adding RxJS exhaustMap and debounceTime to the submit flow, and attach the JWT to every API call through an Angular HTTP interceptor.',
+        'Built and maintain the REST API with JWT authentication, role-based access control, IP allow-listing, CORS, file upload validation and a user activity audit log; tested and documented the APIs with Postman.',
+        'Built the WhatsApp Cloud API webhook gateway (inbound messages and media, templates, automatic lead creation for unknown numbers) with agent alerts through Firebase Cloud Messaging and Google OAuth2, and integrated AWS S3, OpenAI and Yeastar PBX call events over PHP cURL.',
+        'Design and maintain MySQL databases across two production environments and their test setups, including a shared common database, schema design, migrations and transactional Excel bulk imports that roll back on failure.',
+        'Built scheduled jobs with CodeIgniter Spark commands and Linux cron (per-minute WhatsApp bulk sender, appointment status updates, background S3 uploads) and mPDF reports for job cards, quotations and inspections.',
+        'Deploy and support releases on Linux AWS EC2 with separate live and test environments; configured Apache mod_rewrite for routing, redirects and JWT header handling, and hardened upload directories against script execution.',
+        'Audited two production backend codebases and planned a shared core with environment-specific modules; work directly with client stakeholders on requirements, testing and production issues.'
       ]
     },
     {
       role: 'Software Engineer',
-      company: 'Bitbridge Technologies, Trivandrum, Kerala, India',
+      company: 'Bitbridge Technologies, Thiruvananthapuram, Kerala, India',
       duration: 'Jul 2022 – Feb 2023',
       description: [
         'Developed authentication systems and reusable frontend modules for web applications.',

@@ -1,14 +1,17 @@
 <section class="block">
   <div>
+    <div class="block-head">
+      <h2 class="block-title">Contact</h2>
+    </div>
     <div class="contact">
       <div class="contact-info panel-dark">
-        <h2 class="contact-title">Contact</h2>
+        <h3 class="contact-title">Get in touch</h3>
         <p class="contact-intro">For a role or a project, email me, call, or use the form.</p>
 
         <ul class="contact-list">
           <li>
             <i class="fas fa-envelope" aria-hidden="true"></i>
-            <a href="mailto:nirmaltrejilal@gmail.com">nirmaltrejilal&#64;gmail.com</a>
+            <a href="mailto:nirmaltrejilal@gmail.com">nirmaltrejilal&#64;<wbr>gmail.com</a>
           </li>
           <li>
             <i class="fas fa-phone" aria-hidden="true"></i>
@@ -54,7 +57,7 @@
             <p class="field-error" id="cf-message-err">Write a short message.</p>
           }
         </div>
-        <button type="submit" class="btn btn-orange" [disabled]="isSubmitting" [attr.aria-busy]="isSubmitting">
+        <button type="submit" class="btn btn-accent" [disabled]="isSubmitting" [attr.aria-busy]="isSubmitting">
           {{ isSubmitting ? 'Sending…' : 'Send message' }}
         </button>
       </form>

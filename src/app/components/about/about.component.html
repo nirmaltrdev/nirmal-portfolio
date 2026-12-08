@@ -1,6 +1,8 @@
 <section class="block">
-  <div class="block-head">
-    <h2 class="block-title">About</h2>
+  <div class="block-head about-head">
+    <app-gloss-icon shape="cube" class="head-gi head-gi--left float" />
+    <h2 class="block-title">About me</h2>
+    <app-gloss-icon shape="cursor" class="head-gi head-gi--right float float--slow" />
   </div>
 
   <div class="bento">
@@ -27,7 +29,7 @@
       <div class="stepper" role="group" aria-label="Choose a step">
         @for (s of steps; track s.title; let i = $index) {
           <button type="button" class="step-btn" [attr.aria-pressed]="stepIndex() === i" (click)="stepIndex.set(i)">
-            Step 0{{ i + 1 }}<span class="visually-hidden">: {{ s.title }}</span>
+            {{ s.title }}
           </button>
         }
       </div>
@@ -51,7 +53,7 @@
       <span class="tile-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Where</span>
       <svg class="route" viewBox="0 0 300 150" role="img" aria-label="A route from Thiruvananthapuram, India to Abu Dhabi and Dubai">
         <path d="M245 120 C 200 30, 110 20, 60 52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity="0.6"/>
-        <circle cx="245" cy="120" r="8" fill="#ff6a1f"/>
+        <circle cx="245" cy="120" r="8" style="fill: var(--accent)"/>
         <circle cx="60" cy="52" r="6" fill="currentColor"/>
         <circle cx="72" cy="44" r="6" fill="currentColor"/>
       </svg>

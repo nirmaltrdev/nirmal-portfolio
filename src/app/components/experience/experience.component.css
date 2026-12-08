@@ -14,8 +14,8 @@
 .job {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 24px;
+  gap: 0.75rem;
+  padding: 1.5rem;
   border-radius: var(--r-card);
   background: var(--card);
   box-shadow: var(--shadow-card);
@@ -29,23 +29,23 @@
 .job-top {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: 0.75rem;
   align-items: center;
 }
 
 .job-avatar {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: var(--card-soft);
   font-weight: 900;
 }
 
 .job--current .job-avatar {
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .job-company {
@@ -74,19 +74,19 @@
 }
 
 .job--current .corner-btn:hover {
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .job-role {
-  margin-top: 6px;
+  margin-top: 0.375rem;
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
 }
 
 .job-date {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   color: var(--ink-soft);
   font-size: 0.92rem;
   font-weight: 650;
@@ -94,13 +94,13 @@
 
 .job-points {
   display: grid;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 0.625rem;
+  margin-top: 0.375rem;
 }
 
 .job-points li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 1.125rem;
   font-size: 0.98rem;
   line-height: 1.5;
 }
@@ -110,10 +110,10 @@
   position: absolute;
   left: 0;
   top: 0.6em;
-  width: 7px;
-  height: 7px;
+  width: 0.4375rem;
+  height: 0.4375rem;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .job-foot {
@@ -121,8 +121,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
 }
 
 .job--current .status {
@@ -130,8 +130,8 @@
 }
 
 .link-btn {
-  min-height: 44px;
-  padding: 0 4px;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
   border: 0;
   background: none;
   font-weight: 700;
@@ -142,7 +142,7 @@
 /* ---------- Results ---------- */
 
 .results-head {
-  margin-top: 36px;
+  margin-top: 2.25rem;
 }
 
 .results {
@@ -156,8 +156,8 @@
   grid-row: span 2;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 24px;
+  gap: 1.125rem;
+  padding: 1.5rem;
 }
 
 .result-feature .tile-tag {
@@ -173,14 +173,14 @@
 
 .chart {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   margin-top: auto;
 }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 64px;
-  gap: 12px;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 4rem;
+  gap: 0.75rem;
   align-items: center;
   font-weight: 700;
 }
@@ -191,7 +191,7 @@
 
 .bar-track {
   display: block;
-  height: 30px;
+  height: 1.875rem;
   border-radius: var(--r-pill);
   background: var(--dark-raised);
 }
@@ -200,7 +200,8 @@
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
-  background: var(--orange);
+  background: var(--accent-grad);
+  box-shadow: var(--accent-glow);
 }
 
 .bar--before {
@@ -209,7 +210,7 @@
 
 /* 2 s of 60 s, with a floor so the sliver stays visible */
 .bar--after {
-  width: max(3.33%, 12px);
+  width: max(3.33%, 0.75rem);
 }
 
 .chart figcaption {
@@ -220,18 +221,18 @@
 .result {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 22px;
+  gap: 0.5rem;
+  padding: 1.375rem;
 }
 
 .result-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   background: var(--card-soft);
-  margin-bottom: 6px;
+  margin-bottom: 0.375rem;
 }
 
 .result-title {
@@ -252,6 +253,11 @@
   .result-feature {
     grid-row: auto;
   }
+
+  /* Five cards in two columns: let the last one fill its row */
+  .result:last-child {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 960px) {
@@ -265,7 +271,8 @@
     grid-template-columns: 1fr;
   }
 
-  .result-feature {
+  .result-feature,
+  .result:last-child {
     grid-column: auto;
   }
 }

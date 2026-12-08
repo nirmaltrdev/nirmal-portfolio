@@ -11,8 +11,8 @@
 
 .skills-card {
   display: grid;
-  gap: 20px;
-  padding: 24px;
+  gap: 1.25rem;
+  padding: 1.5rem;
 }
 
 .skill-table {
@@ -21,10 +21,10 @@
 
 .skill-row {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 10.625rem minmax(0, 1fr);
+  gap: 1rem;
   align-items: baseline;
-  padding: 14px 0;
+  padding: 0.875rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -37,22 +37,22 @@
 }
 
 .competencies {
-  padding: 24px;
+  padding: 1.5rem;
 }
 
 .comp-title {
   font-size: 1.2rem;
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
 }
 
 .competency-list {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .competency-list li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 1.125rem;
   line-height: 1.45;
 }
 
@@ -61,10 +61,10 @@
   position: absolute;
   left: 0;
   top: 0.55em;
-  width: 7px;
-  height: 7px;
+  width: 0.4375rem;
+  height: 0.4375rem;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 
 @media (max-width: 960px) {
@@ -76,6 +76,6 @@
 @media (max-width: 560px) {
   .skill-row {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 0.5rem;
   }
 }

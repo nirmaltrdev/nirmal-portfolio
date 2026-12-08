@@ -22,7 +22,7 @@
           }
         </div>
 
-        <h3 class="job-role">{{ job.role }}</h3>
+        <h3 class="job-role">{{ job.role }}<span class="visually-hidden">, {{ job.company.split(',')[0] }}</span></h3>
         <p class="job-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ job.duration }}</p>
 
         <ul class="job-points" [id]="'job-points-' + i">

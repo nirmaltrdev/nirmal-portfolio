@@ -1,68 +1,93 @@
 /* Global styles and design tokens.
-   Look: a developer's workspace dashboard. Light grey canvas, white rounded cards,
-   black pills and panels, one orange accent. Urbanist throughout (loaded in index.html). */
+   Look: a 3D portfolio. Black stage, chrome display type in extra-wide Archivo,
+   platinum 3D icons, white slabs for key blocks, one indigo accent.
+   Dark is the default theme; the light theme inverts the stage. Font loaded in index.html. */
 
-:root {
-  color-scheme: light;
-
-  --canvas: #ededeb;
-  --card: #ffffff;
-  --card-soft: #f4f4f2;
-  --ink: #141414;
-  --ink-soft: #5c5c57;
-  --line: #e2e2de;
-  --line-strong: #c9c9c4;
-
-  /* Black pills, buttons and panels (they turn light in the dark theme) */
-  --dark: #151515;
-  --dark-raised: #262626;
-  --dark-ink: #f4f4f1;
-  --dark-soft: #a8a8a2;
-  --dark-line: #333333;
-
-  --orange: #ff6a1f;
-  --on-orange: #141414;
-  --ok: #23a455;
-  --danger: #c4320a;
-  --link: #b8470b;
-  --focus: #ff6a1f;
-
-  --font: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --r-card: 24px;
-  --r-inner: 16px;
-  --r-pill: 999px;
-
-  --rail: 76px;
-  --container: 1280px;
-  --gap: 16px;
-
-  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04);
-  --scrollbar-thumb: #bdbdb8;
-}
-
+:root,
 html.dark-theme,
 body.dark-theme {
   color-scheme: dark;
 
-  --canvas: #0e0e0e;
-  --card: #1a1a1a;
-  --card-soft: #242424;
-  --ink: #f2f2ef;
-  --ink-soft: #a8a8a2;
-  --line: #2b2b2b;
-  --line-strong: #444444;
+  --canvas: #0a0a0c;
+  --card: #131316;
+  --card-soft: #1d1d22;
+  --ink: #f1f1f3;
+  --ink-soft: #9b9ba4;
+  --line: #24242a;
+  --line-strong: #3a3a42;
 
-  --dark: #f2f2ef;
-  --dark-raised: #dcdcd7;
-  --dark-ink: #141414;
-  --dark-soft: #55554f;
-  --dark-line: #cfcfca;
+  /* Slabs: the white panels that stand out on the black stage (they turn black in light) */
+  --dark: #f2f2f4;
+  --dark-raised: #e0e0e6;
+  --dark-ink: #0a0a0b;
+  --dark-soft: #55555e;
+  --dark-line: #d0d0d6;
 
-  --link: #ff9a5c;
-  --danger: #ff8a66;
-  --shadow-card: none;
-  --scrollbar-thumb: #3a3a3a;
+  /* Accent: a solid for small marks, a gradient for the main action */
+  --accent: #8b8cff;
+  --on-accent: #0b0b1a;
+  --accent-grad: linear-gradient(100deg, #5558e8 0%, #3730a3 100%);
+  --on-accent-grad: #ffffff;
+  --accent-glow: 0 10px 34px rgba(85, 88, 232, 0.4);
+
+  /* Chrome fill for the big display type */
+  --chrome: linear-gradient(180deg, #ffffff 0%, #d9dae0 38%, #8c8e98 78%, #5f616b 100%);
+  --chrome-on-slab: linear-gradient(180deg, #3b3c44 0%, #0a0a0b 70%);
+
+  --ok: #3ddc84;
+  --danger: #ff7a8a;
+  --link: #a5a6ff;
+  --focus: #8b8cff;
+
+  --shadow-card: inset 0 0 0 1px #222228, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --scrollbar-thumb: #34343b;
+
+}
+
+/* Layout tokens, in rem so they grow with the fluid root size below */
+:root {
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --r-card: 1.75rem;
+  --r-inner: 1.125rem;
+  --r-pill: 999px;
+
+  --container: 77.5rem; /* 1240px at the default size */
+  --gap: 1rem;
+}
+
+html.light-theme,
+body.light-theme {
+  color-scheme: light;
+
+  --canvas: #f1f1f3;
+  --card: #ffffff;
+  --card-soft: #f2f2f5;
+  --ink: #0a0a0b;
+  --ink-soft: #55555e;
+  --line: #dcdce2;
+  --line-strong: #c4c4cc;
+
+  --dark: #0a0a0b;
+  --dark-raised: #1e1e24;
+  --dark-ink: #f2f2f4;
+  --dark-soft: #a4a4ae;
+  --dark-line: #2c2c33;
+
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --accent-glow: 0 10px 30px rgba(79, 70, 229, 0.28);
+
+  --chrome: linear-gradient(180deg, #4a4b54 0%, #18181c 60%, #0a0a0b 100%);
+  --chrome-on-slab: linear-gradient(180deg, #ffffff 0%, #c9cad1 55%, #8c8e98 100%);
+
+  --ok: #12833f;
+  --danger: #c0213a;
+  --link: #4338ca;
+  --focus: #4f46e5;
+
+  --shadow-card: 0 1px 2px rgba(10, 10, 11, 0.05), inset 0 0 0 1px #e2e2e8;
+  --scrollbar-thumb: #c0c0c8;
 }
 
 *,
@@ -77,9 +102,13 @@ body.dark-theme {
 }
 
 html {
+  /* Fluid root size: 16px up to ~1500px wide, then grows to 24px on 4K and ultrawide
+     screens, so the whole page (type, spacing, width) scales instead of floating
+     in empty space. In rem, so it still follows the visitor's browser font setting. */
+  font-size: clamp(1rem, 0.5vw + 0.53rem, 1.5rem);
   background: var(--canvas);
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  scroll-padding-top: 5.5rem;
   scrollbar-color: var(--scrollbar-thumb) transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -88,8 +117,8 @@ html {
 body {
   font-family: var(--font);
   font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 1.6;
   background: var(--canvas);
   color: var(--ink);
   overflow-x: hidden;
@@ -100,8 +129,8 @@ body {
 
 h1, h2, h3, h4 {
   line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 750;
+  letter-spacing: -0.015em;
   color: inherit;
 }
 
@@ -113,6 +142,8 @@ img {
 a {
   color: var(--link);
   text-underline-offset: 0.18em;
+  /* ng-zorro fades link colour; switch it with the theme instead */
+  transition: none;
 }
 
 ul, ol {
@@ -130,19 +161,48 @@ button {
   outline-offset: 3px;
 }
 
+/* ng-zorro's base CSS sets a:focus { outline: 0 }, which hides the ring on links: put it back */
+a[href]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 section:focus {
   outline: none;
 }
 
 ::selection {
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Chrome display type ---------- */
+
+.chrome {
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fallback for forced colours: plain text */
+@media (forced-colors: active) {
+  .chrome {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 /* ---------- Shared building blocks ---------- */
 
 .block {
-  padding-top: 56px;
+  padding-top: clamp(5rem, 11vw, 8.75rem);
 }
 
 .card {
@@ -157,39 +217,65 @@ section:focus {
   border-radius: var(--r-card);
 }
 
-/* Block header row: title, count, then controls */
+/* Section header: a giant chrome title, centred, with a short note under it */
 .block-head {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 12px 18px;
-  margin-bottom: 18px;
+  gap: 0.875rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  text-align: center;
 }
 
 .block-title {
-  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-size: clamp(1.75rem, 9vw, 7.5rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smaller sub-heading version, e.g. "Results" */
+h3.block-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.panel-dark .block-title {
+  background: var(--chrome-on-slab);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (forced-colors: active) {
+  .block-title {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 .block-count {
   color: var(--ink-soft);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.3em;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-/* Small tag at the top of a tile, e.g. "Experience" */
+/* Small tag at the top of a tile, e.g. "Path so far" */
 .tile-tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.75rem;
   border-radius: var(--r-pill);
   background: var(--card-soft);
   color: var(--ink-soft);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .panel-dark .tile-tag {
@@ -203,17 +289,17 @@ section:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 22px;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
   border: 0;
   border-radius: var(--r-pill);
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 650;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .btn-dark {
@@ -226,7 +312,7 @@ section:focus {
 }
 
 .btn-light {
-  background: var(--card);
+  background: transparent;
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
@@ -235,31 +321,34 @@ section:focus {
   box-shadow: inset 0 0 0 2px var(--ink);
 }
 
-.btn-orange {
-  background: var(--orange);
-  color: var(--on-orange);
+/* The gradient pill: the one main action per view */
+.btn-accent {
+  background: var(--accent-grad);
+  color: var(--on-accent-grad);
+  box-shadow: var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.btn-orange:hover {
-  background: #ff8040;
+.btn-accent:hover {
+  transform: translateY(-2px);
 }
 
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
-/* Round icon button: card-corner arrows, theme toggle */
+/* Round icon button: card corners, theme toggle */
 .round-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   flex-shrink: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--card);
+  background: var(--card-soft);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line);
   text-decoration: none;
@@ -278,8 +367,8 @@ section:focus {
 }
 
 .round-btn--dark:hover {
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* ---------- Pills and chips ---------- */
@@ -287,21 +376,22 @@ section:focus {
 .pill-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 2.5rem;
+  padding: 0 1rem;
   border: 0;
   border-radius: var(--r-pill);
-  background: var(--card);
+  background: var(--card-soft);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line);
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -310,26 +400,26 @@ section:focus {
 }
 
 .pill[aria-pressed='true'] {
-  background: var(--dark);
-  color: var(--dark-ink);
+  background: var(--accent-grad);
+  color: var(--on-accent-grad);
   box-shadow: none;
 }
 
 .chip-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
+  padding: 0.25rem 0.6875rem;
   border-radius: var(--r-pill);
   background: var(--card-soft);
   color: inherit;
   font-size: 0.85rem;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.4;
 }
 
@@ -337,25 +427,41 @@ section:focus {
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
   border-radius: var(--r-pill);
   background: var(--card-soft);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 650;
   white-space: nowrap;
 }
 
 .status::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: var(--ok);
 }
 
 .status--done::before {
   background: var(--ink-soft);
+}
+
+/* ---------- Glossy 3D icons (see GlossIconComponent) ---------- */
+
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.float--slow {
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-14px) rotate(calc(var(--tilt, 0deg) + 4deg)); }
 }
 
 /* ---------- Utilities ---------- */
@@ -374,24 +480,24 @@ section:focus {
 
 .skip-link {
   position: absolute;
-  left: 16px;
+  left: 1rem;
   top: -80px;
   z-index: 2000;
-  padding: 10px 18px;
+  padding: 0.625rem 1.125rem;
   border-radius: var(--r-pill);
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
 .skip-link:focus {
-  top: 16px;
+  top: 1rem;
 }
 
 /* ng-zorro toast messages */
 .ant-message-notice-content {
   font-family: var(--font);
-  font-weight: 650;
+  font-weight: 600;
   background: var(--dark) !important;
   color: var(--dark-ink) !important;
   border-radius: var(--r-pill) !important;
@@ -409,4 +515,13 @@ section:focus {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ng-zorro also removes underlines on hover and focus; keep them on text links */
+.contact-list a:hover,
+.contact-list a:focus,
+.entry-link:hover,
+.entry-link:focus {
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
 }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nirmal T R - Resume</title>
+<!-- Source of src/assets/Nirmal_TR.pdf. Same format as before: one column, reverse-chronological, ATS-friendly.
+     Rebuild: chrome --headless --print-to-pdf=src/assets/Nirmal_TR.pdf --no-pdf-header-footer resume/resume.html -->
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.32; color: #111; }
+  a { color: #1a55c4; }
+  header { text-align: center; margin-bottom: 6pt; }
+  h1 { font-size: 21pt; letter-spacing: 0.5pt; }
+  .headline { font-size: 11pt; margin-top: 1pt; }
+  .contact { margin-top: 2pt; }
+  h2 { font-size: 12pt; text-transform: uppercase; border-bottom: 1px solid #111; padding-bottom: 1.5pt; margin: 9pt 0 4pt; }
+  p { margin-bottom: 2pt; }
+  ul { padding-left: 13pt; }
+  li { margin-bottom: 1.5pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .role { margin-top: 5pt; }
+  .role .row:first-child { font-weight: bold; }
+  .role .row:nth-child(2) span:first-child { font-style: italic; }
+  .project { margin-top: 5pt; }
+  .project-title { font-weight: bold; }
+  .stack { font-style: italic; }
+  .skills p { margin-bottom: 1.5pt; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NIRMAL T R</h1>
+  <div class="headline">Full Stack Developer (Angular, PHP, MySQL)</div>
+  <div class="contact">Thiruvananthapuram, Kerala, India | +91-8138055705 | <a href="mailto:nirmaltrejilal@gmail.com">nirmaltrejilal@gmail.com</a></div>
+  <div><a href="https://www.linkedin.com/in/nirmaltr">linkedin.com/in/nirmaltr</a> | <a href="https://github.com/nirmaltrdev">github.com/nirmaltrdev</a> | <a href="https://nirmaltr.vercel.app">nirmaltr.vercel.app</a></div>
+</header>
+
+<h2>Professional Summary</h2>
+<p>Full stack developer with 4+ years of experience building, deploying and supporting a production enterprise CRM for the automobile service industry. Works across the whole stack: an <b>Angular 15</b> and <b>TypeScript</b> frontend, a <b>PHP 8</b> and <b>CodeIgniter 4</b> REST API, <b>MySQL</b> databases and a <b>Java Spring Boot</b> module, deployed on Linux <b>AWS EC2</b>. Integrated WhatsApp Cloud API, Firebase, AWS S3, OpenAI and Yeastar PBX. Owns features end to end, from requirements and architecture to release and production support, working directly with clients and mentoring developers.</p>
+
+<h2>Key Achievements</h2>
+<ul>
+  <li>Reduced a core CRM search query from over 60 seconds to under 2 seconds (<b>over 95% faster</b>) through <b>SQL query optimization</b>: removing unnecessary LEFT JOINs, splitting complex OR conditions and removing unindexed function calls on filtered columns.</li>
+  <li>Owned and supported a <b>production CRM</b> used daily by automobile service centers in <b>Abu Dhabi and Dubai</b> since 2023.</li>
+  <li>Integrated <b>5 external platforms</b> into one CRM: <b>WhatsApp Cloud API</b>, <b>Firebase Cloud Messaging</b>, <b>AWS S3</b>, <b>OpenAI</b> and <b>Yeastar PBX</b>.</li>
+  <li>Built an automated <b>WhatsApp bulk messaging engine</b> that runs every minute through <b>Linux cron</b>, with throttling and error handling.</li>
+  <li>Mentored <b>2–4 developers</b> through code reviews and technical guidance.</li>
+</ul>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Frontend:</b> Angular 15, TypeScript, RxJS, NgRx, reactive forms, HTTP interceptors, JavaScript, HTML5, CSS3, Tailwind CSS</p>
+  <p><b>Backend:</b> PHP 8 (7.4 / 8.0), CodeIgniter 4, REST APIs, JSON, cURL, Java, Spring Boot</p>
+  <p><b>Databases:</b> MySQL 8, MariaDB, schema design, complex SQL (joins, subqueries, transactions), indexing and query optimization, migrations, backup and restore</p>
+  <p><b>Cloud and Hosting:</b> Linux, AWS EC2, AWS S3, Apache (mod_rewrite, .htaccess), cron jobs, SSH</p>
+  <p><b>Integrations:</b> WhatsApp Cloud API and webhooks, Firebase Cloud Messaging, OpenAI API, Yeastar PBX, Socket.IO, WebSockets</p>
+  <p><b>Security:</b> JWT, role-based access control, CORS, IP allow-listing, secure file upload validation</p>
+  <p><b>Tools:</b> Git, GitHub, Postman, PHPUnit, PHPStan, MySQL Workbench, VS Code, mPDF</p>
+</div>
+
+<h2>Professional Experience</h2>
+<div class="role">
+  <div class="row"><span>Software Engineer</span><span>Feb 2023 – Present</span></div>
+  <div class="row"><span>LogicInfeel</span><span>Thiruvananthapuram, Kerala, India</span></div>
+  <ul>
+    <li>Build and maintain the company's main production CRM for a UAE automobile dealer group across an <b>Angular 15</b> frontend, a <b>CodeIgniter 4 REST API</b> and <b>MySQL</b> (see Key Projects).</li>
+    <li>Built <b>Angular</b> screens with <b>TypeScript</b> and <b>reactive forms</b>, including live line-item and labour-discount totals for multi-version service quotations, and used <b>NgRx</b> for session state and the real-time incoming-call popup for call-center agents.</li>
+    <li>Stopped duplicate WhatsApp quote sends by adding <b>RxJS</b> exhaustMap and debounceTime to the submit flow, and attach the JWT to every API call through an Angular <b>HTTP interceptor</b>.</li>
+    <li>Built and maintain the REST API with <b>JWT</b> authentication, <b>role-based access control</b>, IP allow-listing, CORS, file upload validation and a user activity audit log; tested and documented the APIs with <b>Postman</b>.</li>
+    <li>Built the <b>WhatsApp Cloud API</b> webhook gateway (inbound messages and media, templates, automatic lead creation for unknown numbers) with agent alerts through <b>Firebase Cloud Messaging</b> and Google OAuth2, and integrated <b>AWS S3</b>, <b>OpenAI</b> and <b>Yeastar PBX</b> call events over PHP cURL.</li>
+    <li>Design and maintain <b>MySQL</b> databases across two production environments and their test setups, including a shared common database, schema design, migrations and transactional Excel bulk imports that roll back on failure.</li>
+    <li>Built scheduled jobs with <b>CodeIgniter Spark</b> commands and <b>Linux cron</b> (per-minute WhatsApp bulk sender, appointment status updates, background S3 uploads) and <b>mPDF</b> reports for job cards, quotations and inspections.</li>
+    <li>Deploy and support releases on Linux <b>AWS EC2</b> with separate live and test environments; configured <b>Apache mod_rewrite</b> for routing, redirects and JWT header handling, and hardened upload directories against script execution.</li>
+    <li>Audited two production backend codebases and planned a shared core with environment-specific modules; work directly with client stakeholders on requirements, testing and production issues.</li>
+  </ul>
+</div>
+
+<div class="role keep">
+  <div class="row"><span>Software Engineer</span><span>Jul 2022 – Feb 2023</span></div>
+  <div class="row"><span>Bitbridge Technologies</span><span>Thiruvananthapuram, Kerala, India</span></div>
+  <ul>
+    <li>Developed authentication systems and reusable frontend modules for web applications.</li>
+    <li>Built responsive user interfaces and integrated <b>REST APIs</b> between frontend and backend services.</li>
+    <li>Delivered features on schedule with backend teams in an <b>Agile</b> workflow.</li>
+  </ul>
+</div>
+
+<h2>Key Projects</h2>
+<div class="project keep">
+  <div class="project-title">Enterprise CRM for Automobile Service Centers (UAE), LogicInfeel</div>
+  <div class="stack">Angular 15, TypeScript, NgRx, PHP 8, CodeIgniter 4, MySQL, REST APIs, AWS EC2, AWS S3, Apache, Linux, Socket.IO</div>
+  <ul>
+    <li>Production CRM used daily by service centers in Abu Dhabi and Dubai, covering the full customer cycle: lead intake, appointments, workshop job cards, quotations, follow-up and retention (service reminders, recall, lost customer tracking, WhatsApp campaigns).</li>
+    <li>Real-time WhatsApp chat with Socket.IO, push notifications with Firebase, call-center integration with Yeastar PBX, AI chat summaries and lead scoring with OpenAI, plus dashboards and PDF reporting.</li>
+    <li>Runs as two production environments with a shared core and region-specific modules, each with its own live and test setup.</li>
+  </ul>
+</div>
+<div class="project keep">
+  <div class="project-title">Vehicle Inspection and Job Card Management System, LogicInfeel</div>
+  <div class="stack">Java, Spring Boot, REST APIs, AWS S3, token-based authentication</div>
+  <ul>
+    <li>Built a <b>Java Spring Boot</b> companion module to the CRM that lets inspectors create inspection reports linked to job cards, generate PDF reports and share them externally.</li>
+    <li>Designed time-bound token validation so shared report links expire without exposing the rest of the CRM, and connected S3 storage and job card data to the CRM backend through secure REST APIs.</li>
+  </ul>
+</div>
+
+<div class="keep">
+<h2>Education</h2>
+<div class="row"><b>B.Tech in Computer Science and Engineering</b><span>2021</span></div>
+<div>APJ Abdul Kalam Technological University</div>
+</div>
+
+<div class="keep">
+<h2>Certifications</h2>
+<ul>
+  <li>AWS Development Tools and Services, AWS</li>
+  <li>Java Programming Masterclass, Udemy</li>
+  <li>Certified Secure Computer User, EC-Council</li>
+</ul>
+</div>
+
+<div class="keep">
+<h2>Publication and Memberships</h2>
+<p><b>Publication:</b> Healthcare Data Fusion. Adithya Jayaprakash Pillai, Nirmal T R, Asif Ali, Asni KK. IJERT, July 2021. DOI: <a href="https://doi.org/10.17577/IJERTCONV9IS13031">10.17577/IJERTCONV9IS13031</a></p>
+<p><b>Memberships:</b> IEEE (Associate Member), CSI (Associate Member)</p>
+</div>
+
+</body>
+</html>
