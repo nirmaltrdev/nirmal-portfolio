@@ -1,96 +1,57 @@
-.services-section {
-  padding: clamp(4rem, 9vw, 100px) 0;
-  background: var(--bg-deep);
-  position: relative;
+:host {
+  display: block;
 }
 
-.section-header {
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* The white slab, as in the reference's services panel (black in the light theme) */
+.slab {
+  padding: clamp(2.25rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem);
+  border-radius: clamp(1.75rem, 4vw, 3rem);
 }
 
-.title-underline {
-  width: 60px;
-  height: 4px;
-  background: var(--primary);
-  border-radius: 2px;
-  margin-top: 10px;
-  box-shadow: 0 0 10px var(--primary-glow);
-}
-
-.services-grid {
+.services {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1.25rem, 3vw, 2rem);
 }
 
-/* Tablets: two columns; the odd last card spans the row instead of sitting alone */
-@media (min-width: 640px) {
-  .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .service-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, calc(50% - 1rem));
-  }
-}
-
-@media (min-width: 960px) {
-  .services-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .service-card:last-child:nth-child(odd) {
-    grid-column: auto;
-    width: auto;
-  }
-}
-
-.service-card {
-  background: var(--card-gradient);
-  border: 1px solid var(--border-light);
-  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 3vw, 2rem);
-  border-radius: 20px;
-  text-align: center;
-  transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease;
-}
-
-@media (hover: hover) {
-.service-card:hover {
-  transform: translateY(-10px);
-  border-color: var(--accent-violet);
-  background: var(--bg-surface);
-}
+.service {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem 1.75rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--dark-line);
 }
 
 .service-icon {
-  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
-  color: var(--secondary);
-  margin-bottom: 1.5rem;
-  display: inline-block;
-  padding: 20px;
-  background: var(--secondary-glow);
-  border-radius: 50%;
-  box-shadow: 0 0 20px var(--secondary-glow);
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover .service-icon {
-  transform: scale(1.1) rotate(5deg);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.125rem;
+  background: var(--accent-grad);
+  color: var(--on-accent-grad);
+  font-size: 1.2rem;
+  box-shadow: var(--accent-glow);
 }
 
 .service-title {
-  color: var(--text-main);
-  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem);
-  margin-bottom: 1rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  letter-spacing: -0.02em;
 }
 
 .service-desc {
-  color: var(--text-muted);
+  color: var(--dark-soft);
   line-height: 1.6;
 }
 
+@media (max-width: 860px) {
+  .service {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .service-desc {
+    grid-column: 1 / -1;
+  }
+}

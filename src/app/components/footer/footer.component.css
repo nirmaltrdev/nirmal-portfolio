@@ -1,77 +1,50 @@
+:host {
+  display: block;
+}
+
 .footer {
-  background: var(--bg-deep);
-  padding: clamp(40px, 7vw, 60px) 0 calc(30px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--border-light);
+  margin-top: 3.5rem;
 }
 
-.footer-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 40px;
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .footer-content {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
-}
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-main);
-  letter-spacing: 2px;
-}
-
-.tagline {
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  font-size: 0.9rem;
-}
-
-.footer-socials {
+.footer-inner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-}
-
-.social-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--bg-card);
-  color: var(--text-muted);
-  display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 1rem;
+  /* Room on the right for the floating chat button */
+  padding: 1.25rem 6rem 1.75rem 1.5rem;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--card);
+  color: var(--ink-soft);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: var(--r-pill);
+  background: var(--card-soft);
+  color: var(--ink);
+  font-weight: 650;
   text-decoration: none;
-  transition: all 0.3s ease;
-  border: 1px solid var(--border-light);
 }
 
-.social-icon:hover {
-  background: var(--primary-solid);
-  color: var(--on-primary);
-  transform: translateY(-3px);
-  border-color: var(--primary);
+.footer-links a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.footer-bottom {
-  text-align: center;
-  padding-top: 30px;
-  border-top: 1px solid var(--border-light);
-  color: var(--text-muted);
-  font-size: 0.875rem;
+@media (max-width: 560px) {
+  .footer-inner {
+    padding-right: 1.5rem;
+    padding-bottom: 6rem;
+  }
 }
-
-/* Muted text at full strength: the old 0.6 opacity dropped below 4.5:1 contrast */
-.footer-bottom p {
-  color: var(--text-muted);
-}
-

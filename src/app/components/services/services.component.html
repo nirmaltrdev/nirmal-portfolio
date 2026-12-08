@@ -1,18 +1,17 @@
-<section class="section services-section">
-  <div class="container" #servicesContainer>
-    <div class="section-header">
-      <h2 class="section-title text-center">What I Do</h2>
-      <div class="title-underline"></div>
+<section class="block">
+  <div class="slab panel-dark">
+    <div class="block-head">
+      <h2 class="block-title">What I do</h2>
     </div>
 
-    <div class="services-grid">
-      @for (service of services(); track service.title) {
-        <div class="service-card magnetic-hover" #serviceCard>
-          <div class="service-icon"><i [class]="service.icon"></i></div>
+    <ul class="services">
+      @for (service of services; track service.title) {
+        <li class="service">
+          <span class="service-icon" aria-hidden="true"><i [class]="service.icon"></i></span>
           <h3 class="service-title">{{ service.title }}</h3>
           <p class="service-desc">{{ service.description }}</p>
-        </div>
+        </li>
       }
-    </div>
+    </ul>
   </div>
 </section>

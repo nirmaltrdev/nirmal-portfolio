@@ -1,11 +1,37 @@
 /* SaaS Chat Widget */
 :host {
   display: block;
+
+  /* Map the widget's colour names onto the site palette (styles.css) */
+  --bg-surface: var(--card);
+  --border-light: var(--line);
+  --border-strong: var(--line-strong);
+  --chat-header-bg: var(--card);
+  --chat-body-bg: var(--canvas);
+  --chat-input-bg: var(--card-soft);
+  --chat-time-on-primary: var(--dark-soft);
+  --font-sans: var(--font);
+  --primary-solid: var(--dark);
+  --primary-solid-hover: var(--ink-soft);
+  --on-primary: var(--dark-ink);
+  --primary-glow: transparent;
+  --success: #2e9d5b;
+  --success-glow: transparent;
+  --text-main: var(--ink);
+  --text-muted: var(--ink-soft);
+  --overlay-1: color-mix(in srgb, var(--ink) 4%, transparent);
+  --overlay-2: color-mix(in srgb, var(--ink) 8%, transparent);
+  --overlay-3: color-mix(in srgb, var(--ink) 12%, transparent);
+  --overlay-4: color-mix(in srgb, var(--ink) 24%, transparent);
+  --radius-sm: var(--r-inner);
+  --radius-md: var(--r-card);
+  --shadow-sm: 0 18px 40px rgba(10, 20, 40, 0.22);
+  --transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .saas-chat-widget {
   /* Layout tokens: toggle size, distance from the viewport edge, and the gap between panel and toggle */
-  --chat-btn-size: 60px;
+  --chat-btn-size: 3.75rem;
   --chat-edge: 2rem;
   --chat-gap: 1.25rem;
 
@@ -13,7 +39,7 @@
   /* Stay clear of notches / home indicator on modern phones */
   bottom: calc(var(--chat-edge) + env(safe-area-inset-bottom));
   right: calc(var(--chat-edge) + env(safe-area-inset-right));
-  z-index: 999;
+  z-index: 1100; /* above the sticky site header */
   /* Panel stacks above the toggle in normal flow, so it can never overlap the button */
   display: flex;
   flex-direction: column-reverse;
@@ -27,6 +53,8 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--primary-solid);
+  outline: 4px solid var(--accent);
+  outline-offset: -4px;
   color: var(--on-primary);
   border: none;
   font-size: 1.5rem;
@@ -39,7 +67,6 @@
 }
 
 .chat-toggle-btn:hover {
-  transform: scale(1.05);
   background: var(--primary-solid-hover);
 }
 
@@ -284,6 +311,12 @@
   padding: 0.4rem;
 }
 
+/* The input itself has no outline, so the whole field shows focus */
+.chat-input-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
 .chat-input-wrapper input {
   flex: 1;
   min-width: 0;
@@ -487,4 +520,11 @@
   .chat-input-wrapper input {
     font-size: 16px;
   }
+}
+
+/* Keyboard focus ring for the chips and the suggestions toggle (their hover state has none) */
+.preset-chip:focus-visible,
+.presets-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

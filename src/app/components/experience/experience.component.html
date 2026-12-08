@@ -1,48 +1,78 @@
-<section class="section experience-section">
-  <div class="container" #expContainer>
-    <div class="section-header">
-      <h2 class="section-title text-center">Career Journey & Key Impact</h2>
-      <div class="title-underline"></div>
-    </div>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">Experience</h2>
+    <span class="block-count">{{ experiences.length }} roles</span>
+  </div>
 
-    <!-- Key Achievements Impact Grid -->
-    <div class="achievements-grid">
-      @for (ach of achievements(); track ach.title) {
-        <div class="achievement-card saas-card">
-          <div class="achievement-head">
-            <div class="achievement-icon" aria-hidden="true">
-              <i [class]="ach.icon"></i>
-            </div>
-            <h3 class="achievement-title">{{ ach.title }}</h3>
+  <div class="jobs">
+    @for (job of experiences; track job.company; let i = $index; let first = $first) {
+      <article class="job" [class.job--current]="first">
+        <div class="job-top">
+          <span class="job-avatar" aria-hidden="true">{{ job.company.charAt(0) }}</span>
+          <div>
+            <p class="job-company">{{ job.company.split(',')[0] }}</p>
+            <p class="job-place">{{ job.company.split(',').slice(1).join(',').trim() }}</p>
           </div>
-          <p class="achievement-desc">{{ ach.description }}</p>
+          @if (job.description.length > previewCount) {
+            <button type="button" class="round-btn corner-btn" (click)="toggle(i)"
+                    [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'job-points-' + i"
+                    [attr.aria-label]="isOpen(i) ? 'Show fewer points' : 'Show all ' + job.description.length + ' points'">
+              <i class="fa-solid" [class.fa-plus]="!isOpen(i)" [class.fa-minus]="isOpen(i)" aria-hidden="true"></i>
+            </button>
+          }
         </div>
-      }
-    </div>
 
-    <div class="timeline-container">
-      <div class="timeline-line"></div>
+        <h3 class="job-role">{{ job.role }}<span class="visually-hidden">, {{ job.company.split(',')[0] }}</span></h3>
+        <p class="job-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ job.duration }}</p>
 
-      @for (exp of experiences(); track exp.period; let i = $index) {
-        <div class="timeline-item" [class.left]="i % 2 === 0" [class.right]="i % 2 !== 0" #timelineItem>
-          <div class="timeline-dot pulsing-glow"></div>
-          <div class="timeline-content glass-panel magnetic-hover">
-            <span class="exp-period">{{ exp.period }}</span>
-            <h3 class="exp-role">{{ exp.role }}</h3>
-            <h4 class="exp-company">{{ exp.company }}</h4>
-            <ul class="exp-desc">
-              @for (point of exp.descriptionPoints; track point) {
-                <li>{{ point }}</li>
-              }
-            </ul>
-            <div class="tech-stack">
-              @for (tech of exp.tech; track tech) {
-                <span class="tech-pill">{{ tech }}</span>
-              }
-            </div>
-          </div>
+        <ul class="job-points" [id]="'job-points-' + i">
+          @for (point of visiblePoints(job, i); track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+
+        <div class="job-foot">
+          <span class="status" [class.status--done]="!first">{{ first ? 'Current role' : 'Completed' }}</span>
+          @if (job.description.length > previewCount) {
+            <button type="button" class="link-btn" (click)="toggle(i)" [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'job-points-' + i">
+              {{ isOpen(i) ? 'Show fewer' : 'Show all ' + job.description.length + ' points' }}
+            </button>
+          }
         </div>
-      }
-    </div>
+      </article>
+    }
+  </div>
+
+  <div class="block-head results-head">
+    <h3 class="block-title">Results</h3>
+  </div>
+
+  <div class="results">
+    <!-- The headline result, drawn to scale -->
+    <article class="result-feature panel-dark">
+      <span class="tile-tag"><i [class]="featured.icon" aria-hidden="true"></i> {{ featured.title }}</span>
+      <p class="feature-text">{{ featured.description }}</p>
+      <figure class="chart" aria-label="Search time before and after: over 60 seconds, then under 2 seconds">
+        <div class="bar-row">
+          <span>Before</span>
+          <span class="bar-track"><span class="bar bar--before"></span></span>
+          <strong>60 s+</strong>
+        </div>
+        <div class="bar-row">
+          <span>After</span>
+          <span class="bar-track"><span class="bar bar--after"></span></span>
+          <strong>&lt; 2 s</strong>
+        </div>
+        <figcaption>Core CRM search time, drawn to scale</figcaption>
+      </figure>
+    </article>
+
+    @for (ach of otherAchievements; track ach.title) {
+      <article class="result card">
+        <span class="result-icon" aria-hidden="true"><i [class]="ach.icon"></i></span>
+        <h4 class="result-title">{{ ach.title }}</h4>
+        <p class="result-text">{{ ach.description }}</p>
+      </article>
+    }
   </div>
 </section>

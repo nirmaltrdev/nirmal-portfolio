@@ -1,104 +1,61 @@
-<section class="section education-section">
-  <div class="container" #eduContainer>
+<section class="block">
+  <div class="block-head">
+    <h2 class="block-title">Education and credentials</h2>
+  </div>
 
-    <div class="edu-layout">
+  <div class="edu-grid">
+    <div class="panel-dark edu-main">
+      <span class="tile-tag"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Degree</span>
+      @for (edu of education; track edu.degree) {
+        <p class="degree">{{ edu.degree }}</p>
+        <p class="degree-meta">{{ edu.institution }}, {{ edu.year }}</p>
+      }
 
-      <!-- Left Column: Education -->
-      <div>
-        <div class="section-header edu-col-header">
-          <h2 class="section-title edu-col-title">Education</h2>
-          <div class="title-underline edu-col-underline"></div>
-        </div>
-        <div class="edu-stack">
-          @for (edu of education(); track edu.degree) {
-          <div class="education-card saas-card edu-main-card" #eduCard>
-            <div class="edu-icon edu-icon--secondary" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
-            <div class="edu-content">
-              <span class="edu-year edu-year--tight">{{ edu.year }}</span>
-              <h3 class="edu-degree edu-degree--main">{{ edu.degree }}</h3>
-              <h4 class="edu-institution edu-institution--main">{{ edu.institution }}</h4>
-            </div>
-          </div>
+      <a class="doc-tile" href="assets/Nirmal_TR.pdf" download="Nirmal_TR.pdf">
+        <span class="doc-icon" aria-hidden="true"><i class="fa-regular fa-file-pdf"></i></span>
+        <span>
+          <span class="doc-name">Nirmal_TR.pdf</span>
+          <span class="doc-meta">Full resume, download</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="card edu-card">
+      <h3 class="edu-title">Certifications</h3>
+      <ul class="entries">
+        @for (cert of certifications; track cert.name) {
+          <li class="entry">
+            <p class="entry-title">{{ cert.name }}</p>
+            <p class="entry-meta">{{ cert.issuer }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="card edu-card">
+      <h3 class="edu-title">Publication</h3>
+      @for (pub of publications; track pub.title) {
+        <div class="entry">
+          <p class="entry-title">{{ pub.title }}</p>
+          <p class="entry-meta">{{ pub.authors }}</p>
+          <p class="entry-meta">{{ pub.date }}, DOI {{ pub.doi }}</p>
+          @if (pub.url) {
+            <a class="entry-link" [href]="pub.url" target="_blank" rel="noopener noreferrer">
+              Read the paper on IJERT<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           }
         </div>
-      </div>
+      }
 
-      <!-- Middle Column: Certifications -->
-      <div>
-        <div class="section-header edu-col-header">
-          <h2 class="section-title edu-col-title">Certifications</h2>
-          <div class="title-underline edu-col-underline"></div>
-        </div>
-        <div class="cert-scroll-container">
-          <div class="cert-scroll-track">
-            <!-- Original Items -->
-            @for (cert of certifications(); track cert.name) {
-            <div class="education-card saas-card cert-card">
-              <div class="edu-icon cert-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
-              <div>
-                <h3 class="cert-name">{{ cert.name }}</h3>
-                <p class="cert-issuer">{{ cert.issuer }}</p>
-              </div>
-            </div>
-            }
-            <!-- Duplicated Items for Seamless Loop -->
-            @for (cert of certifications(); track cert.name + '_copy') {
-            <div class="education-card saas-card cert-card" aria-hidden="true">
-              <div class="edu-icon cert-icon"><i class="fas fa-certificate"></i></div>
-              <div>
-                <h3 class="cert-name">{{ cert.name }}</h3>
-                <p class="cert-issuer">{{ cert.issuer }}</p>
-              </div>
-            </div>
-            }
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Publications & Memberships -->
-      <div class="edu-col-research">
-        <div class="section-header edu-col-header">
-          <h2 class="section-title edu-col-title">Research & Memberships</h2>
-          <div class="title-underline edu-col-underline"></div>
-        </div>
-        <div class="edu-stack">
-          @for (pub of publications(); track pub.title) {
-          <div class="education-card saas-card edu-main-card">
-            <div class="edu-icon edu-icon--violet" aria-hidden="true"><i class="fas fa-book-open"></i></div>
-            <div class="edu-content">
-              <span class="edu-year edu-year--violet">{{ pub.date }}</span>
-              <h3 class="edu-degree edu-degree--pub">{{ pub.title }}</h3>
-              <h4 class="edu-institution edu-institution--authors">{{ pub.authors }}</h4>
-              <div class="pub-actions">
-                <a [href]="pub.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline pub-link">
-                  View Publication
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-          }
-
-          <!-- Professional Memberships -->
-          <div class="memberships">
-            <h3 class="memberships-title">Professional Memberships</h3>
-            <div class="memberships-list">
-              @for (m of memberships(); track m.name) {
-                <div class="saas-card membership-card">
-                  <span class="membership-name">{{ m.name }}</span>
-                  <span class="membership-role">{{ m.role }}</span>
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <h3 class="edu-title edu-title--spaced">Memberships</h3>
+      <ul class="entries">
+        @for (m of memberships; track m.name) {
+          <li class="entry">
+            <p class="entry-title">{{ m.name }}</p>
+            <p class="entry-meta">{{ m.role }}</p>
+          </li>
+        }
+      </ul>
     </div>
   </div>
 </section>

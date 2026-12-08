@@ -1,85 +1,38 @@
-import { Component, ElementRef, viewChild, viewChildren, afterNextRender, inject, DestroyRef, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { AnimationService } from '../../services/animation.service';
-import { PortfolioDataService } from '../../services/portfolio-data.service';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Component, inject, signal } from '@angular/core';
+import { PortfolioDataService, Experience } from '../../services/portfolio-data.service';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './experience.component.html',
   styleUrls: ['./experience.component.css']
 })
 export class ExperienceComponent {
-  private animSvc = inject(AnimationService);
-  private destroyRef = inject(DestroyRef);
-  private portfolioData = inject(PortfolioDataService);
+  private data = inject(PortfolioDataService);
 
-  containerRef = viewChild<ElementRef<HTMLElement>>('expContainer');
-  timelineItems = viewChildren<ElementRef<HTMLElement>>('timelineItem');
+  /** How many points each role shows before "Show all". */
+  readonly previewCount = 4;
 
-  achievements = signal(this.portfolioData.achievements);
+  /** The SQL speed-up gets the chart; the rest are cards. */
+  readonly featured = this.data.achievements[0];
+  readonly otherAchievements = this.data.achievements.slice(1);
 
-  experiences = signal(this.portfolioData.experiences.map(exp => {
-    let tech: string[] = [];
-    if (exp.company.toLowerCase().includes('logicinfeel')) {
-      tech = ['CodeIgniter 4', 'PHP', 'MySQL', 'Angular 15', 'AWS EC2', 'AWS S3', 'Apache', 'Linux', 'cron', 'WhatsApp Cloud API', 'OpenAI', 'Yeastar PBX'];
-    } else if (exp.company.toLowerCase().includes('bitbridge')) {
-      tech = ['REST APIs', 'Agile'];
-    }
-    return {
-      role: exp.role,
-      company: exp.company,
-      period: exp.duration,
-      descriptionPoints: exp.description,
-      tech
-    };
-  }));
+  readonly experiences: Experience[] = this.data.experiences;
 
-  constructor() {
-    afterNextRender(() => {
-      if (this.containerRef() && this.timelineItems().length > 0) {
-        const items = this.timelineItems().map(el => el.nativeElement);
-        
-        // Timeline line reveal
-        gsap.from('.timeline-line', {
-          scaleY: 0,
-          transformOrigin: 'top',
-          ease: 'power3.inOut',
-          scrollTrigger: {
-            trigger: this.containerRef()!.nativeElement,
-            start: 'top center',
-            end: 'bottom center',
-            scrub: 1
-          }
-        });
+  private open = signal<ReadonlySet<number>>(new Set());
 
-        // Staggered item reveal
-        items.forEach((item, i) => {
-          gsap.from(item, {
-            x: i % 2 === 0 ? -50 : 50,
-            opacity: 0,
-            duration: 1,
-            ease: 'back.out(1.7)',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse'
-            }
-          });
-        });
-      }
+  isOpen(i: number): boolean {
+    return this.open().has(i);
+  }
 
-      this.destroyRef.onDestroy(() => {
-        ScrollTrigger.getAll().forEach(t => {
-          if (t.vars.trigger === this.containerRef()?.nativeElement || 
-              this.timelineItems().map(el => el.nativeElement).includes(t.vars.trigger as HTMLElement)) {
-            t.kill();
-          }
-        });
-      });
-    });
+  toggle(i: number): void {
+    const next = new Set(this.open());
+    if (next.has(i)) next.delete(i);
+    else next.add(i);
+    this.open.set(next);
+  }
+
+  visiblePoints(job: Experience, i: number): string[] {
+    return this.isOpen(i) ? job.description : job.description.slice(0, this.previewCount);
   }
 }
