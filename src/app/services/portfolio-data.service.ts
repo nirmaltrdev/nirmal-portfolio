@@ -115,27 +115,27 @@ export class PortfolioDataService {
 
   achievements: Achievement[] = [
     {
-      title: 'SQL Query Optimization',
+      title: 'SQL query optimization',
       description: 'Reduced a core CRM search query from over 60 seconds to under 2 seconds (over 95% faster) through SQL query optimization.',
       icon: 'fas fa-bolt'
     },
     {
-      title: 'Production CRM Ownership',
+      title: 'Production CRM ownership',
       description: 'Owned and supported a production CRM used daily by automobile service centers in Abu Dhabi and Dubai since 2023.',
       icon: 'fas fa-car'
     },
     {
-      title: 'Third-Party Integrations',
+      title: 'Third-party integrations',
       description: 'Integrated 5 external platforms into one CRM: WhatsApp Cloud API, Firebase Cloud Messaging, AWS S3, OpenAI and Yeastar PBX.',
       icon: 'fas fa-plug'
     },
     {
-      title: 'WhatsApp Bulk Messaging Engine',
+      title: 'WhatsApp bulk messaging engine',
       description: 'Built an automated WhatsApp bulk messaging engine that runs every minute through Linux cron, with throttling and error handling.',
       icon: 'fab fa-whatsapp'
     },
     {
-      title: 'Codebase Consolidation Plan',
+      title: 'Codebase consolidation plan',
       description: 'Planned the consolidation of two production codebases into a shared core with environment-specific modules.',
       icon: 'fas fa-code-branch'
     },
@@ -178,7 +178,7 @@ export class PortfolioDataService {
       company: 'LogicInfeel, Trivandrum, Kerala, India',
       duration: 'Feb 2023 – Present',
       description: [
-        "Develop, deploy and support the company's main production CRM for a UAE automobile dealer group (see Key Projects).",
+        "Develop, deploy and support the company's main production CRM for a UAE automobile dealer group (see Projects).",
         'Built and maintain the CodeIgniter 4 REST API backend, returning JSON to an Angular 15 frontend, and tested and documented the APIs with Postman.',
         'Integrated third-party APIs over PHP cURL: WhatsApp Cloud API (messaging, templates, webhooks), Firebase Cloud Messaging with Google OAuth2, AWS S3 media storage, OpenAI and Yeastar PBX.',
         'Deploy and support backend releases on Linux-based AWS EC2 servers using SSH (PuTTY) and FileZilla. Manage separate live and test environments and environment-specific configuration, and preserve production-specific changes during releases.',

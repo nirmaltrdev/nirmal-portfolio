@@ -1,445 +1,326 @@
-/* Global styles and theme tokens.
-   Fonts are loaded once, from index.html (Inter 400-800). */
+/* Global styles and design tokens.
+   Look: a vehicle service workshop. Cool concrete-grey floor, navy ink like mechanic overalls,
+   and hi-vis yellow used only as floor marking (fills and rules, never as text on a light ground).
+   One typeface, Archivo, used at different widths: expanded for display, normal for reading,
+   condensed for small labels. Fonts load from index.html. */
 
 :root {
-  /* Modern Enterprise Dark Mode Palette */
-  color-scheme: dark;
-
-  --bg-deep: #050816;
-  --bg-surface: #0f172a;
-  --bg-card: rgba(17, 24, 39, 0.7);
-
-  --primary: #3b82f6;
-  --primary-glow: rgba(59, 130, 246, 0.3);
-  --secondary: #00FFFF;
-  --secondary-glow: rgba(0, 255, 255, 0.3);
-  --success: #10b981;
-  --success-glow: rgba(16, 185, 129, 0.5);
-  --accent-violet: #a78bfa;
-  --accent-violet-glow: rgba(167, 139, 250, 0.3);
-
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dark: #334155;
-
-  --border-light: rgba(255, 255, 255, 0.05);
-  --border-strong: rgba(255, 255, 255, 0.1);
-
-  /* Solid fills that carry text (buttons, user chat bubble): >= 4.5:1 against --on-primary */
-  --primary-solid: #2563eb;
-  --primary-solid-hover: #1d4ed8;
-  --primary-glow-strong: rgba(37, 99, 235, 0.6);
-  --on-primary: #ffffff;
-  /* Text on the cyan-to-blue gradient buttons */
-  --on-accent: #050816;
-
-  /* Chips / tags (skills, core competencies, achievement icons) */
-  --chip-bg: rgba(59, 130, 246, 0.1);
-  --chip-border: rgba(59, 130, 246, 0.25);
-  --chip-text: #60a5fa;
-  --primary-tint: rgba(59, 130, 246, 0.05);
-  /* Text on tinted badges (>= 4.5:1 on their own glow backgrounds) */
-  --accent-violet-text: #c4b5fd;
-  --secondary-text: #00ffff;
-
-  /* Status colours */
-  --danger: #f87171;
-  --danger-bg: rgba(239, 68, 68, 0.06);
-  --danger-border: rgba(239, 68, 68, 0.3);
-
-  /* Neutral overlays: lighten a surface in dark theme, darken it in light theme */
-  --overlay-1: rgba(255, 255, 255, 0.04);
-  --overlay-2: rgba(255, 255, 255, 0.08);
-  --overlay-3: rgba(255, 255, 255, 0.12);
-  --overlay-4: rgba(255, 255, 255, 0.22);
-
-  /* Shadows */
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
-  --shadow-nav: 0 4px 30px rgba(0, 0, 0, 0.1);
-  --scanline: rgba(0, 0, 0, 0.03);
-
-  /* Hero background, 3D constellation and particles (read by TypeScript too) */
-  --hero-bg: hsl(230, 85%, 8%);
-  --hero-points: #8b5cf6;
-  --hero-lines: #00ffff;
-  --hero-line-opacity: 0.15;
-  --particle-1: #00ffff;
-  --particle-2: #8b5cf6;
-  --particle-3: #a78bfa;
-  --particle-4: rgba(255, 255, 255, 0.8);
-  --particle-blend: screen;
-
-  /* Chatbot */
-  --chat-header-bg: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(5, 8, 22, 0.9));
-  --chat-body-bg: rgba(5, 8, 22, 0.6);
-  --chat-input-bg: rgba(5, 8, 22, 0.5);
-  --chat-time-on-primary: rgba(255, 255, 255, 0.85);
-
-  /* Scrollbars */
-  --scrollbar-track: var(--bg-deep);
-  --scrollbar-thumb: #334155;
-  --scrollbar-thumb-hover: #475569;
-
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
-
-  --bg-gradient: linear-gradient(to bottom, #050816, #0f172a);
-  --card-gradient: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(5, 8, 22, 0.9) 100%);
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Light theme: on <html> and <body>. The inline script in index.html sets it before Angular boots. */
-html.light-theme,
-body.light-theme {
   color-scheme: light;
 
-  --bg-deep: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
+  /* Light theme: workshop floor */
+  --ground: #e6eaee;
+  --panel: #f6f8f9;
+  --panel-raised: #ffffff;
+  --ink: #13233f;
+  --ink-soft: #3f4e66;
+  --line: #c2cad4;
+  --line-strong: #8d99a9;
+  --mark: #f2c230;
+  --mark-ink: #13233f;
+  --link: #1d4fa3;
+  --focus: #1d4fa3;
 
-  --primary: #2563eb;
-  --primary-glow: rgba(37, 99, 235, 0.15);
-  --secondary: #0e7490;
-  --secondary-glow: rgba(14, 116, 144, 0.14);
-  --success: #047857;
-  --success-glow: rgba(4, 120, 87, 0.35);
-  --accent-violet: #7c3aed;
-  --accent-violet-glow: rgba(124, 58, 237, 0.14);
+  /* Solid band (contact, buttons): navy in light theme */
+  --band: #13233f;
+  --band-ink: #eef2f6;
+  --band-soft: #b9c4d3;
+  --band-line: #2d3f5e;
 
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-dark: #e2e8f0;
+  --danger: #b42318;
 
-  --border-light: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.18);
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --primary-solid: #2563eb;
-  --primary-solid-hover: #1d4ed8;
-  --primary-glow-strong: rgba(37, 99, 235, 0.35);
-  --on-primary: #ffffff;
-  --on-accent: #ffffff;
+  --radius-chip: 4px;
+  --radius-control: 6px;
+  --radius-panel: 10px;
 
-  --chip-bg: rgba(37, 99, 235, 0.08);
-  --chip-border: rgba(37, 99, 235, 0.25);
-  --chip-text: #1d4ed8;
-  --primary-tint: rgba(37, 99, 235, 0.05);
-  --accent-violet-text: #6d28d9;
-  --secondary-text: #155e75;
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-space: clamp(72px, 10vw, 128px);
 
-  --danger: #b91c1c;
-  --danger-bg: rgba(220, 38, 38, 0.06);
-  --danger-border: rgba(220, 38, 38, 0.3);
+  /* Type scale (about 1.25) */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.95rem;
+  --step-4: clamp(2rem, 4vw, 2.75rem);
 
-  --overlay-1: rgba(15, 23, 42, 0.03);
-  --overlay-2: rgba(15, 23, 42, 0.06);
-  --overlay-3: rgba(15, 23, 42, 0.1);
-  --overlay-4: rgba(15, 23, 42, 0.2);
+  /* Scrollbars */
+  --scrollbar-track: var(--ground);
+  --scrollbar-thumb: #a9b3bf;
+}
 
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.1);
-  --shadow-nav: 0 4px 30px rgba(15, 23, 42, 0.06);
-  --scanline: transparent;
+/* Dark theme: night shift in the same workshop */
+html.dark-theme,
+body.dark-theme {
+  color-scheme: dark;
 
-  --hero-bg: hsl(230, 40%, 93%);
-  --hero-points: #7c3aed;
-  --hero-lines: #0e7490;
-  --hero-line-opacity: 0.25;
-  --particle-1: #0e7490;
-  --particle-2: #7c3aed;
-  --particle-3: #2563eb;
-  --particle-4: rgba(15, 23, 42, 0.55);
-  --particle-blend: source-over;
+  --ground: #0f1b30;
+  --panel: #15233c;
+  --panel-raised: #1a2a46;
+  --ink: #e8edf3;
+  --ink-soft: #a9b5c6;
+  --line: #2a3a57;
+  --line-strong: #4a5d7e;
+  --mark: #f2c230;
+  --mark-ink: #13233f;
+  --link: #8fb7ff;
+  --focus: #f2c230;
 
-  --chat-header-bg: linear-gradient(to right, rgba(241, 245, 249, 0.97), rgba(226, 232, 240, 0.97));
-  --chat-body-bg: rgba(241, 245, 249, 0.8);
-  --chat-input-bg: #ffffff;
-  --chat-time-on-primary: rgba(255, 255, 255, 0.9);
+  --band: #e8edf3;
+  --band-ink: #13233f;
+  --band-soft: #3f4e66;
+  --band-line: #c2cad4;
 
-  --scrollbar-thumb: #cbd5e1;
-  --scrollbar-thumb-hover: #94a3b8;
+  --danger: #ff8a80;
 
-  --bg-gradient: linear-gradient(to bottom, #f8fafc, #ffffff);
-  --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.95) 100%);
+  --scrollbar-thumb: #3a4c6c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
+  background-color: var(--ground);
   scroll-behavior: smooth;
-  background-color: var(--bg-deep);
+  scroll-padding-top: 88px;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  /* Keep anchored section tops clear of the fixed navbar */
-  scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-deep);
-  color: var(--text-main);
+  font-family: var(--font);
+  font-size: var(--step-0);
   line-height: 1.6;
+  font-variation-settings: 'wdth' 100;
+  background-color: var(--ground);
+  color: var(--ink);
   overflow-x: hidden;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4 {
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
-}
-
-.section-title {
-  color: var(--text-main);
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-
-p {
-  color: var(--text-muted);
-}
-
-a {
-  color: var(--primary);
-  text-decoration: none;
-  /* every property except outline, so the keyboard focus ring appears instantly */
-  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-a:hover {
-  color: var(--secondary);
-}
-
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
+  line-height: 1.15;
+  color: var(--ink);
 }
 
 img {
-  height: auto;
-}
-
-/* Utilities */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem);
-  padding-left: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left));
-  padding-right: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-right));
-}
-
-@media (min-width: 1600px) {
-  .container {
-    max-width: 1320px;
-  }
-}
-
-.section {
-  padding: clamp(4rem, 10vw, 8rem) 0;
-  position: relative;
-}
-
-/* Section components are the scroll / anchor targets (#about, #skills, ...): make them real blocks */
-app-hero, app-about, app-services, app-skills, app-projects,
-app-experience, app-education, app-contact, app-footer {
+  max-width: 100%;
   display: block;
 }
 
-.text-center {
-  text-align: center;
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
 }
 
-/* Visible keyboard focus everywhere (mouse clicks stay clean via :focus-visible) */
-/* "html" prefix: must out-rank ng-zorro's base reset (a, a:focus { outline: 0 }), which loads later */
-html a:focus-visible,
-html button:focus-visible,
-html input:focus-visible,
-html textarea:focus-visible,
-html select:focus-visible,
-html [tabindex]:focus-visible {
-  outline: 2px solid var(--secondary);
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Sections receive programmatic focus after nav clicks (tabindex=-1): no ring around a whole section */
-html [tabindex="-1"]:focus,
-html [tabindex="-1"]:focus-visible {
+/* Sections that receive focus after in-page navigation should not show a ring */
+section:focus {
   outline: none;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, var(--text-main) 0%, var(--text-muted) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+::selection {
+  background: var(--mark);
+  color: var(--mark-ink);
 }
 
-.text-gradient-primary {
-  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
-/* Glassmorphism Cards */
-.saas-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: var(--transition);
+.section {
+  padding: var(--section-space) 0 0;
 }
 
-.saas-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+/* Section heading: expanded type on a short yellow floor marking */
+.section-head {
+  display: grid;
+  gap: 14px;
+  max-width: 62ch;
+  margin-bottom: clamp(36px, 5vw, 56px);
 }
 
-/* Buttons */
+.section-title {
+  font-size: var(--step-4);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 8px;
+  margin-top: 16px;
+  background: var(--mark);
+}
+
+.section-intro {
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+/* Small labels: condensed, sentence case */
+.label {
+  font-size: var(--step--1);
+  font-variation-settings: 'wdth' 75;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Buttons ---------- */
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: var(--radius-sm);
-  transition: var(--transition);
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 650;
+  font-variation-settings: 'wdth' 100;
+  text-decoration: none;
   cursor: pointer;
-  border: none;
-  gap: 0.5rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-primary {
-  background-color: var(--primary-solid);
-  color: var(--on-primary);
-  box-shadow: 0 0 15px var(--primary-glow);
+  background: var(--band);
+  color: var(--band-ink);
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-solid-hover);
-  color: var(--on-primary);
-  box-shadow: 0 0 20px var(--primary-glow-strong);
-  transform: translateY(-1px);
+  background: var(--ink-soft);
 }
 
 .btn-outline {
   background: transparent;
-  border: 1px solid var(--border-strong);
-  color: var(--text-main);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .btn-outline:hover {
-  background: var(--bg-surface);
-  border-color: var(--text-muted);
+  background: var(--ink);
+  color: var(--ground);
 }
 
-.theme-toggle-btn {
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  color: var(--text-main);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
+.btn-mark {
+  background: var(--mark);
+  color: var(--mark-ink);
+}
+
+.btn-mark:hover {
+  background: #ffd45a;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Chips (skills, tech) ---------- */
+
+.chip {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: var(--transition);
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-chip);
+  font-size: var(--step--1);
+  font-variation-settings: 'wdth' 87.5;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--panel);
 }
 
-@media (max-width: 900px) {
-  .theme-toggle-btn {
-    width: 44px;
-    height: 44px;
-  }
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.theme-toggle-btn:hover {
-  background: var(--overlay-3);
-  transform: translateY(-2px);
+/* ---------- Utilities ---------- */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* Reveal Animations */
-.reveal {
-  opacity: 1;
-  transform: translateY(0);
-  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: var(--mark);
+  color: var(--mark-ink);
+  font-weight: 700;
+  border-radius: var(--radius-control);
 }
 
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
+.skip-link:focus {
+  top: 16px;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* ---------- ng-zorro toast messages ---------- */
+
+.ant-message-notice-content {
+  font-family: var(--font);
+  background: var(--panel-raised) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control) !important;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-}
-
-/* Form fields: readable placeholders and theme-matching browser autofill in both themes */
-::placeholder {
-  color: var(--text-muted);
-  opacity: 1;
-}
-
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill {
-  -webkit-text-fill-color: var(--text-main);
-  caret-color: var(--text-main);
-  -webkit-box-shadow: 0 0 0 1000px var(--bg-deep) inset;
-  box-shadow: 0 0 0 1000px var(--bg-deep) inset;
-  transition: background-color 9999s ease-out 0s;
-}
-
-/* No backdrop-filter support (older Firefox): use an opaque surface so text stays readable */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .saas-card,
-  .saas-nav.glass-nav {
-    background-color: var(--bg-surface);
-  }
-}
-
-/* Respect the OS "reduce motion" setting: no CSS animations, transitions or smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -451,42 +332,5 @@ textarea:-webkit-autofill {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
-}
-
-/* Chatbot: Markdown rendered into bot replies via [innerHTML].
-   Global on purpose: Angular's emulated encapsulation cannot style innerHTML content.
-   Scoped by the .chat-text--md class, so nothing else on the page is affected. */
-.chat-text--md {
-  white-space: normal;
-}
-
-.chat-text--md ul,
-.chat-text--md ol {
-  margin: 0.4rem 0;
-  padding-left: 1.4rem;
-}
-
-.chat-text--md li {
-  margin: 0.2rem 0;
-}
-
-.chat-text--md li::marker {
-  color: var(--text-muted);
-}
-
-.chat-text--md strong {
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.chat-text--md code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85em;
-  padding: 0.1em 0.35em;
-  border-radius: 4px;
-  background: var(--overlay-2);
-  border: 1px solid var(--border-strong);
-  overflow-wrap: anywhere;
 }

@@ -1,48 +1,70 @@
-<section class="section experience-section">
-  <div class="container" #expContainer>
-    <div class="section-header">
-      <h2 class="section-title text-center">Career Journey & Key Impact</h2>
-      <div class="title-underline"></div>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Experience</h2>
     </div>
 
-    <!-- Key Achievements Impact Grid -->
-    <div class="achievements-grid">
-      @for (ach of achievements(); track ach.title) {
-        <div class="achievement-card saas-card">
-          <div class="achievement-head">
-            <div class="achievement-icon" aria-hidden="true">
-              <i [class]="ach.icon"></i>
-            </div>
-            <h3 class="achievement-title">{{ ach.title }}</h3>
-          </div>
-          <p class="achievement-desc">{{ ach.description }}</p>
+    <!-- The headline result, drawn to scale -->
+    <div class="speedup">
+      <div class="speedup-text">
+        <h3 class="speedup-title">{{ featured.title }}</h3>
+        <p>{{ featured.description }}</p>
+      </div>
+      <figure class="speedup-chart" aria-label="Search time before and after: over 60 seconds, then under 2 seconds">
+        <div class="bar-row">
+          <span class="bar-label">Before</span>
+          <span class="bar-track"><span class="bar bar--before"></span></span>
+          <span class="bar-value">over 60 s</span>
         </div>
-      }
+        <div class="bar-row">
+          <span class="bar-label">After</span>
+          <span class="bar-track"><span class="bar bar--after"></span></span>
+          <span class="bar-value">under 2 s</span>
+        </div>
+        <figcaption class="label">Core CRM search time, drawn to scale</figcaption>
+      </figure>
     </div>
 
-    <div class="timeline-container">
-      <div class="timeline-line"></div>
+    <ul class="results">
+      @for (ach of otherAchievements; track ach.title) {
+        <li class="result">
+          <h3 class="result-title">{{ ach.title }}</h3>
+          <p>{{ ach.description }}</p>
+        </li>
+      }
+    </ul>
 
-      @for (exp of experiences(); track exp.period; let i = $index) {
-        <div class="timeline-item" [class.left]="i % 2 === 0" [class.right]="i % 2 !== 0" #timelineItem>
-          <div class="timeline-dot pulsing-glow"></div>
-          <div class="timeline-content glass-panel magnetic-hover">
-            <span class="exp-period">{{ exp.period }}</span>
-            <h3 class="exp-role">{{ exp.role }}</h3>
-            <h4 class="exp-company">{{ exp.company }}</h4>
-            <ul class="exp-desc">
-              @for (point of exp.descriptionPoints; track point) {
+    <ol class="jobs">
+      @for (job of experiences; track job.company; let i = $index) {
+        <li class="job">
+          <p class="job-period">{{ job.duration }}</p>
+          <div class="job-body">
+            <h3 class="job-role">{{ job.role }}</h3>
+            <p class="job-company">{{ job.company }}</p>
+
+            <ul class="job-points" [id]="'job-points-' + i">
+              @for (point of visiblePoints(job, i); track point) {
                 <li>{{ point }}</li>
               }
             </ul>
-            <div class="tech-stack">
-              @for (tech of exp.tech; track tech) {
-                <span class="tech-pill">{{ tech }}</span>
-              }
-            </div>
+
+            @if (job.description.length > previewCount) {
+              <button type="button" class="more-btn" (click)="toggle(i)"
+                      [attr.aria-expanded]="isOpen(i)" [attr.aria-controls]="'job-points-' + i">
+                {{ isOpen(i) ? 'Show fewer' : 'Show all ' + job.description.length + ' points' }}
+              </button>
+            }
+
+            @if (job.tech.length) {
+              <div class="chip-list job-tech" aria-label="Technologies">
+                @for (tech of job.tech; track tech) {
+                  <span class="chip">{{ tech }}</span>
+                }
+              </div>
+            }
           </div>
-        </div>
+        </li>
       }
-    </div>
+    </ol>
   </div>
 </section>

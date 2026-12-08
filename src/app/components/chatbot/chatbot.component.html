@@ -17,7 +17,7 @@
     </div>
 
     <!-- The only scrollable area in the panel -->
-    <div class="chat-body" id="custom-chat-body" data-lenis-prevent aria-live="polite" aria-relevant="additions">
+    <div class="chat-body" id="custom-chat-body" aria-live="polite" aria-relevant="additions">
       <div class="chat-message-row" *ngFor="let msg of chatMessages" [ngClass]="msg.sender">
         <div class="chat-bubble">
           <!-- Bot replies: escaped, then basic Markdown (lists, bold, code). User text: plain interpolation. -->

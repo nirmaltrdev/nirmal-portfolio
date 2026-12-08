@@ -1,6 +1,32 @@
 /* SaaS Chat Widget */
 :host {
   display: block;
+
+  /* Map the widget's colour names onto the site palette (styles.css) */
+  --bg-surface: var(--panel-raised);
+  --border-light: var(--line);
+  --border-strong: var(--line-strong);
+  --chat-header-bg: var(--panel);
+  --chat-body-bg: var(--ground);
+  --chat-input-bg: var(--panel-raised);
+  --chat-time-on-primary: var(--band-soft);
+  --font-sans: var(--font);
+  --primary-solid: var(--band);
+  --primary-solid-hover: var(--ink-soft);
+  --on-primary: var(--band-ink);
+  --primary-glow: transparent;
+  --success: #2e9d5b;
+  --success-glow: transparent;
+  --text-main: var(--ink);
+  --text-muted: var(--ink-soft);
+  --overlay-1: color-mix(in srgb, var(--ink) 4%, transparent);
+  --overlay-2: color-mix(in srgb, var(--ink) 8%, transparent);
+  --overlay-3: color-mix(in srgb, var(--ink) 12%, transparent);
+  --overlay-4: color-mix(in srgb, var(--ink) 24%, transparent);
+  --radius-sm: var(--radius-chip);
+  --radius-md: var(--radius-panel);
+  --shadow-sm: 0 18px 40px rgba(10, 20, 40, 0.22);
+  --transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .saas-chat-widget {
@@ -13,7 +39,7 @@
   /* Stay clear of notches / home indicator on modern phones */
   bottom: calc(var(--chat-edge) + env(safe-area-inset-bottom));
   right: calc(var(--chat-edge) + env(safe-area-inset-right));
-  z-index: 999;
+  z-index: 1100; /* above the sticky site header */
   /* Panel stacks above the toggle in normal flow, so it can never overlap the button */
   display: flex;
   flex-direction: column-reverse;
@@ -25,8 +51,9 @@
   width: var(--chat-btn-size);
   height: var(--chat-btn-size);
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-panel);
   background: var(--primary-solid);
+  box-shadow: inset 0 -6px 0 var(--mark) !important;
   color: var(--on-primary);
   border: none;
   font-size: 1.5rem;
@@ -39,7 +66,6 @@
 }
 
 .chat-toggle-btn:hover {
-  transform: scale(1.05);
   background: var(--primary-solid-hover);
 }
 
